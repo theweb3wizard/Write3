@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ success: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Webhook error:", err);
     return NextResponse.json({ error: "Webhook processing failed" }, { status: 500 });
   }

@@ -50,8 +50,8 @@ export default function SocialAccountsSection() {
 
       setDiscordConnected(!!discordWebhook);
       toast.success(discordWebhook ? "Discord webhook saved" : "Discord webhook removed");
-    } catch (err: any) {
-      toast.error(err.message);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : String(err));
     }
     setSaving(false);
   };

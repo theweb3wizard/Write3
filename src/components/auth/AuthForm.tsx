@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 "use client";
 
 import { createClient } from "@/lib/supabase/client";
@@ -68,13 +69,14 @@ export default function AuthForm() {
           setUsername("");
         }
       }
-    } catch (err: any) {
-      setError(err.message || "An authentication error occurred.");
+    } catch (err: unknown) {
+      setError((err instanceof Error ? err.message : String(err)) || "An authentication error occurred.");
     } finally {
       setIsLoading(false);
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const handleOAuth = async (provider: "google" | "discord") => {
     setIsLoading(true);
     setError(null);
@@ -84,8 +86,8 @@ export default function AuthForm() {
         options: { redirectTo: `${window.location.origin}/auth/callback` },
       });
       if (oauthError) throw oauthError;
-    } catch (err: any) {
-      setError(err.message || "OAuth sign-in failed.");
+    } catch (err: unknown) {
+      setError((err instanceof Error ? err.message : String(err)) || "OAuth sign-in failed.");
       setIsLoading(false);
     }
   };

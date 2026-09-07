@@ -43,7 +43,7 @@ export async function GET(request: Request) {
 
     if (error) throw error;
     return NextResponse.json({ success: true, data: projects });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Projects fetch error:", err);
     return NextResponse.json({ error: "Failed to fetch projects" }, { status: 500 });
   }
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
 
     if (error) throw error;
     return NextResponse.json({ success: true, data: project }, { status: 201 });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Project creation error:", err);
     return NextResponse.json({ error: "Failed to create project" }, { status: 500 });
   }
@@ -113,7 +113,7 @@ export async function PATCH(request: Request) {
 
     if (error) return NextResponse.json({ error: "Project not found" }, { status: 404 });
     return NextResponse.json({ success: true, data: project });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Project update error:", err);
     return NextResponse.json({ error: "Failed to update project" }, { status: 500 });
   }
@@ -153,7 +153,7 @@ export async function DELETE(request: Request) {
 
     if (error) return NextResponse.json({ error: "Project not found" }, { status: 404 });
     return NextResponse.json({ success: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Project deletion error:", err);
     return NextResponse.json({ error: "Failed to delete project" }, { status: 500 });
   }

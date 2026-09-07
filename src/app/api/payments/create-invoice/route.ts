@@ -48,7 +48,7 @@ export async function POST(request: Request) {
       invoice_url: invoice.invoice_url,
       invoice_id: invoice.id,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Create invoice error:", err);
     return NextResponse.json({ error: "Failed to create payment" }, { status: 500 });
   }

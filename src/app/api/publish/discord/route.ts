@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     await supabase.rpc("publish_content", { content_id });
 
     return NextResponse.json({ success: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Discord publish error:", err);
     return NextResponse.json({ error: "Failed to publish" }, { status: 500 });
   }

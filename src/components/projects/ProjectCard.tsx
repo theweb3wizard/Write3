@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FolderOpen, Trash2, ExternalLink, AtSign, MessageCircle, Send, Newspaper, BookOpen } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
 const typeConfig: Record<string, { label: string; color: string }> = {
@@ -13,12 +14,12 @@ const typeConfig: Record<string, { label: string; color: string }> = {
   other: { label: "Other", color: "text-gray-400 bg-gray-500/10" },
 };
 
-const platformIcons: Record<string, any> = {
+const platformIcons: Record<string, LucideIcon> = {
   twitter: AtSign, discord: MessageCircle, telegram: Send, blog: Newspaper, newsletter: BookOpen, farcaster: MessageCircle,
 };
 
 interface ProjectCardProps {
-  project: any;
+  project: { id: string; name: string; description?: string | null; project_type: string; tone_setting: number; platforms?: string[] };
   onUpdate: () => void;
 }
 
@@ -64,9 +65,9 @@ export default function ProjectCard({ project, onUpdate }: ProjectCardProps) {
         <span className="text-xs px-2 py-0.5 rounded-full bg-card-border/50 text-gray-400">{toneLabel}</span>
       </div>
 
-      {project.platforms?.length > 0 && (
+      {(project.platforms?.length ?? 0) > 0 && (
         <div className="flex gap-1.5 mb-3">
-          {project.platforms.map((p: string) => {
+          {project.platforms?.map((p: string) => {
             const Icon = platformIcons[p];
             return Icon ? <Icon key={p} className="h-3.5 w-3.5 text-gray-500" /> : null;
           })}

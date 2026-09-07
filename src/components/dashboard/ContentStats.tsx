@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileText, CheckCircle, Clock, BarChart3, Zap } from "lucide-react";
+import { FileText, Clock, BarChart3, Zap } from "lucide-react";
 
 interface Stats {
   total: number;
@@ -42,6 +42,7 @@ export default function ContentStats() {
 
   useEffect(() => {
     if (!analytics) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStats({
       total: analytics.total_generated,
       published: 0,

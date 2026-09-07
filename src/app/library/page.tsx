@@ -2,11 +2,23 @@
 
 import { useState, useEffect, useCallback } from "react";
 import AppShell from "@/components/layout/AppShell";
-import { Search, Grid3X3, List, AtSign, MessageCircle, Send, Newspaper, BookOpen, Copy, Check, Trash2, FileText, RefreshCw, X, ExternalLink } from "lucide-react";
+import { Search, Grid3X3, List, AtSign, MessageCircle, Send, Newspaper, BookOpen, Copy, Check, Trash2, FileText, RefreshCw, X, Download } from "lucide-react";
 import { toast } from "sonner";
-import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
 
-const platformIcons: Record<string, any> = {
+type ContentPiece = {
+  id: string;
+  title: string | null;
+  body: string;
+  platform: string;
+  status: string;
+  created_at: string;
+  ai_model_used: string;
+  tokens_used: number;
+  metadata: { hashtags?: string[]; mentions?: string[] } | null;
+};
+
+const platformIcons: Record<string, LucideIcon> = {
   twitter: AtSign, discord: MessageCircle, telegram: Send, reddit: MessageCircle,
   blog: Newspaper, newsletter: BookOpen, farcaster: MessageCircle,
 };
@@ -18,7 +30,7 @@ const platformColors: Record<string, string> = {
 };
 
 export default function LibraryPage() {
-  const [content, setContent] = useState<any[]>([]);
+  const [content, setContent] = useState<ContentPiece[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [platform, setPlatform] = useState("");
@@ -30,18 +42,27 @@ export default function LibraryPage() {
   const [totalItems, setTotalItems] = useState(0);
   const [refreshKey, setRefreshKey] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [selectedItem, setSelectedItem] = useState<any | null>(null);
+  const [selectedItem, setSelectedItem] = useState<ContentPiece | null>(null);
   const [remixing, setRemixing] = useState<string | null>(null);
 
   const refetch = useCallback(() => setRefreshKey(k => k + 1), []);
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     const params = new URLSearchParams({ page: page.toString(), sort });
     if (platform) params.set("platform", platform);
     if (statusFilter) params.set("status", statusFilter);
     if (search) params.set("search", search);
+    // sync URL without navigation (replace)
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", page.toString());
+    url.searchParams.set("sort", sort);
+    if (platform) url.searchParams.set("platform", platform); else url.searchParams.delete("platform");
+    if (statusFilter) url.searchParams.set("status", statusFilter); else url.searchParams.delete("status");
+    if (search) url.searchParams.set("search", search); else url.searchParams.delete("search");
+    window.history.replaceState(null, "", url.toString());
 
     fetch(`/api/content?${params}`)
       .then(res => res.json())
@@ -124,6 +145,19 @@ export default function LibraryPage() {
     return text.length > max ? text.slice(0, max) + "..." : text;
   };
 
+  const handleExport = () => {
+    if (content.length === 0) { toast.error("Nothing to export"); return; }
+    const headers = ["id","title","platform","status","created_at"];
+    const rows = content.map(c => [c.id, `"${(c.title||"").replace(/"/g,'""')}"`, c.platform, c.status, c.created_at].join(","));
+    const csv = [headers.join(","), ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `write3-library-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+    URL.revokeObjectURL(url);
+    toast.success(`Exported ${content.length} rows`);
+  };
+
   return (
     <AppShell>
       <div className="p-4 lg:p-6 max-w-7xl mx-auto">
@@ -137,6 +171,9 @@ export default function LibraryPage() {
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <button onClick={handleExport} className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-card-border text-xs text-gray-400 hover:text-white transition cursor-pointer">
+              <Download className="h-3.5 w-3.5" /> Export CSV
+            </button>
             <button
               onClick={() => setView("grid")}
               className={`p-2 rounded-lg border transition cursor-pointer ${view === "grid" ? "bg-electric-indigo/10 border-electric-indigo/20 text-electric-indigo" : "border-card-border text-gray-500 hover:text-white"}`}
@@ -214,9 +251,12 @@ export default function LibraryPage() {
         ) : content.length === 0 ? (
           <div className="rounded-xl border border-card-border bg-card p-12 text-center">
             <h3 className="text-lg font-semibold text-white mb-2">No content found</h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 mb-4">
               {search || platform || statusFilter ? "Try different filters or search terms." : "Generate your first piece of content to see it here."}
             </p>
+            {!search && !platform && !statusFilter && (
+              <a href="/generate" className="inline-flex items-center gap-2 rounded-lg bg-gradient-premium px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition">Generate your first piece</a>
+            )}
           </div>
         ) : view === "grid" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -378,9 +418,9 @@ export default function LibraryPage() {
             <div className="rounded-lg bg-deep-space border border-card-border p-4">
               <pre className="text-sm text-gray-300 whitespace-pre-wrap font-sans leading-relaxed">{selectedItem.body}</pre>
             </div>
-            {selectedItem.metadata?.hashtags?.length > 0 && (
+            {(selectedItem.metadata?.hashtags?.length ?? 0) > 0 && (
               <div className="flex flex-wrap gap-1">
-                {selectedItem.metadata.hashtags.map((tag: string) => (
+                {selectedItem.metadata?.hashtags?.map((tag: string) => (
                   <span key={tag} className="text-xs text-info">{tag}</span>
                 ))}
               </div>

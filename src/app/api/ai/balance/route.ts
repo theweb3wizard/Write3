@@ -29,7 +29,7 @@ export async function GET() {
     }
 
     return NextResponse.json({ success: true, data: result });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Balance check error:", err);
     return NextResponse.json({ error: "Failed to check balance" }, { status: 500 });
   }
@@ -67,7 +67,7 @@ export async function POST() {
 
     const degraded = await refreshDegradationStatus();
     return NextResponse.json({ success: true, data: { degradation_mode: degraded } });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Refresh error:", err);
     return NextResponse.json({ error: "Failed to refresh" }, { status: 500 });
   }

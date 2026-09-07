@@ -1,15 +1,17 @@
 "use client";
 
-import { LayoutDashboard, FileText, Library, Settings, Zap, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, FileText, Library, Settings, Zap, LogOut, Menu, X, BarChart3, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useUserStore } from "@/stores/userStore";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import CommandPalette from "@/components/ui/CommandPalette";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/generate", label: "Generate", icon: FileText },
   { href: "/library", label: "Library", icon: Library },
+  { href: "/insights", label: "Insights", icon: BarChart3 },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -18,6 +20,18 @@ export default function Sidebar() {
   const router = useRouter();
   const { user, logout } = useUserStore();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -49,6 +63,13 @@ export default function Sidebar() {
         </div>
 
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+          <button
+            onClick={() => setCommandOpen(true)}
+            className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-white hover:bg-card-border/50 transition cursor-pointer border border-dashed border-card-border"
+          >
+            <Search className="h-4 w-4" />
+            Search <span className="ml-auto text-xs text-gray-600">⌘K</span>
+          </button>
           {navItems.map((item) => {
             const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
             const Icon = item.icon;
@@ -69,6 +90,7 @@ export default function Sidebar() {
             );
           })}
         </nav>
+        <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
 
         <div className="p-3 border-t border-card-border space-y-2">
           {showBuyCredits && (

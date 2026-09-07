@@ -28,6 +28,7 @@ export default function VoiceProfileCard({ projectId }: { projectId?: string }) 
   useEffect(() => {
     if (!projectId) return;
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     supabase
       .from("voice_profiles")

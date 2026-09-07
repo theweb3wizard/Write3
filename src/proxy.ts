@@ -33,6 +33,8 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
 
+  const publicApiPrefixes = ["/api/auth/callback", "/api/health"];
+  const isPublicApi = publicApiPrefixes.some((p) => path.startsWith(p));
   const isProtectedRoute =
     path.startsWith("/dashboard") ||
     path.startsWith("/library") ||
@@ -40,8 +42,7 @@ export async function proxy(request: NextRequest) {
     path.startsWith("/voice-training") ||
     path.startsWith("/settings") ||
     path.startsWith("/generate") ||
-     (path.startsWith("/api") && 
-     !path.startsWith("/api/auth/callback"));
+    (path.startsWith("/api") && !isPublicApi);
 
   const isAuthRoute = path.startsWith("/auth");
 

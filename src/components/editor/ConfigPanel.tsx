@@ -34,8 +34,8 @@ export default function ConfigPanel({
   topic, onTopicChange, keyPoints, onKeyPointsChange,
 }: ConfigPanelProps) {
   const { user } = useUserStore();
-  const [projects, setProjects] = useState<any[]>([]);
-  const [voiceProfiles, setVoiceProfiles] = useState<any[]>([]);
+  const [projects, setProjects] = useState<{ id: string; name: string }[]>([]);
+  const [voiceProfiles, setVoiceProfiles] = useState<{ id: string; name: string }[]>([]);
   const [keyPointInput, setKeyPointInput] = useState("");
 
   useEffect(() => {

@@ -66,8 +66,8 @@ export default function PreviewPanel({
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       toast.success("Posted to Discord!");
-    } catch (err: any) {
-      toast.error(err.message);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : String(err));
     }
     setPublishing(false);
   };

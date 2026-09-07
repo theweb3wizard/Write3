@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { generateContent } from "@/lib/ai/content-generation";
-import { resolveGenerationConfig, setDegradationCache } from "@/lib/ai/router";
+import { resolveGenerationConfig } from "@/lib/ai/router";
 import { canGenerate, resetFreeUsage } from "@/lib/subscription/guards";
+import { rateLimit, getClientIp } from "@/lib/utils/rate-limit";
 import { z } from "zod";
 
 const GenerateSchema = z.object({
@@ -19,6 +20,11 @@ const GenerateSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const rl = rateLimit(`generate:${ip}`, 10, 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json({ error: "Rate limited — try again in " + rl.retryAfter + "s" }, { status: 429, headers: { "Retry-After": String(rl.retryAfter) } });
+    }
     const supabase = await createClient();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) {
@@ -57,7 +63,7 @@ export async function POST(request: Request) {
       .from("projects")
       .select("id, user_id, name, description, project_type, tone_setting")
       .eq("id", project_id)
-      .single();
+      .single() as { data: { id: string; user_id: string; name: string; description: string | null; project_type: string; tone_setting: number } | null };
 
     if (!project) {
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
@@ -102,12 +108,15 @@ export async function POST(request: Request) {
     // Resolve model routing based on user's credit balance
     const genConfig = await resolveGenerationConfig(userProfile.credit_balance);
 
+    const toneMap: Record<string, number> = { degen: 20, professional: 50, educational: 80 };
+    const resolvedTone = toneMap[tone] ?? project.tone_setting ?? 50;
+
     const generated = await generateContent({
       project: {
         name: project.name,
         description: project.description || "",
         project_type: project.project_type,
-        tone_setting: 50,
+        tone_setting: resolvedTone,
       },
       voiceProfile,
       template: {

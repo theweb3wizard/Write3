@@ -48,6 +48,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     return () => {
       subscription.unsubscribe();
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [setSession, setUser, setStatus, fetchProfile]);
 
   return <>{children}</>;

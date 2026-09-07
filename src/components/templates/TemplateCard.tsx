@@ -12,7 +12,7 @@ interface TemplateCardProps {
     is_premium: boolean;
   };
   selected?: boolean;
-  onSelect: (template: any) => void;
+  onSelect: (template: { id: string; name: string; description: string; platform: string; category: string; is_premium: boolean }) => void;
 }
 
 const platformColors: Record<string, string> = {

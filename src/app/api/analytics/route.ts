@@ -73,7 +73,7 @@ export async function GET() {
         total_generations,
       },
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Analytics error:", err);
     return NextResponse.json({ error: "Failed to fetch analytics" }, { status: 500 });
   }
@@ -127,7 +127,7 @@ export async function POST() {
         degradation_mode: isDegradationCached(),
       },
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Admin analytics error:", err);
     return NextResponse.json({ error: "Failed" }, { status: 500 });
   }

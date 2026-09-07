@@ -10,7 +10,7 @@ import Link from "next/link";
 export default function QuickGenerate() {
   const router = useRouter();
   const { user } = useUserStore();
-  const [projects, setProjects] = useState<any[]>([]);
+  const [projects, setProjects] = useState<{ id: string; name: string }[]>([]);
   const [selectedProject, setSelectedProject] = useState("");
   const [loading, setLoading] = useState(true);
 

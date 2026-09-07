@@ -124,7 +124,7 @@ export async function generateContent(params: GenerateContentParams): Promise<Ge
   let lastError: unknown = null;
   const maxRetries = 3;
 
-  const fallbackModels = ["~google/gemini-flash-latest", "deepseek/deepseek-chat"];
+  const fallbackModels = ["deepseek/deepseek-chat", "openai/gpt-4o-mini"];
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
@@ -148,7 +148,13 @@ export async function generateContent(params: GenerateContentParams): Promise<Ge
         throw new Error("Empty response from model");
       }
 
-      const parsedOutput = JSON.parse(responseText);
+      const stripped = responseText
+        .trim()
+        .replace(/^```json\s*/i, "")
+        .replace(/^```\s*/i, "")
+        .replace(/\s*```$/i, "")
+        .trim();
+      const parsedOutput = JSON.parse(stripped);
 
       const outputText = `${parsedOutput.title || ""} ${parsedOutput.body || ""}`;
       const { warnings } = checkCompliance(outputText);
@@ -176,14 +182,15 @@ export async function generateContent(params: GenerateContentParams): Promise<Ge
         model_used: response.model || currentModel.id,
         tokens_used: tokensUsed,
       };
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(`Generation attempt ${attempt} failed:`, err);
       lastError = err;
 
       if (attempt < maxRetries) {
-        const isRateLimit = err.message?.includes("429") || err.message?.includes("rate_limit");
-        const isOverloaded = err.message?.includes("503") || err.message?.includes("overloaded");
-        const isAuth = err.message?.includes("401") || err.message?.includes("402") || err.message?.includes("insufficient");
+        const msg = err instanceof Error ? err.message : String(err);
+        const isRateLimit = msg.includes("429") || msg.includes("rate_limit");
+        const isOverloaded = msg.includes("503") || msg.includes("overloaded");
+        const isAuth = msg.includes("401") || msg.includes("402") || msg.includes("insufficient");
 
         if (isRateLimit || isOverloaded) {
           const fallbackId = fallbackModels[attempt - 1];

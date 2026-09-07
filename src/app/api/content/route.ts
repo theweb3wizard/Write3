@@ -30,6 +30,13 @@ export async function GET(request: Request) {
     const offset = (page - 1) * limit;
 
     const projectIds = await getOwnedProjectIds(supabase, user.id);
+    if (projectIds.length === 0) {
+      return NextResponse.json({
+        success: true,
+        data: [],
+        pagination: { page, limit, total: 0, totalPages: 0 },
+      });
+    }
 
     let query = supabase
       .from("content_pieces")
@@ -57,7 +64,7 @@ export async function GET(request: Request) {
       data: content,
       pagination: { page, limit, total: count || 0, totalPages: Math.ceil((count || 0) / limit) },
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Content fetch error:", err);
     return NextResponse.json({ error: "Failed to fetch content" }, { status: 500 });
   }
@@ -81,7 +88,7 @@ export async function PATCH(request: Request) {
     const allowedFields = ["title", "body", "status", "metadata"] as const;
     const validStatuses = ["draft", "published", "scheduled", "archived"];
 
-    const updates: Record<string, any> = {};
+    const updates: Record<string, unknown> = {};
     for (const key of allowedFields) {
       if (body[key] !== undefined) {
         if (key === "status" && !validStatuses.includes(body[key])) {
@@ -96,6 +103,7 @@ export async function PATCH(request: Request) {
     }
 
     const projectIds = await getOwnedProjectIds(supabase, user.id);
+    if (projectIds.length === 0) return NextResponse.json({ error: "Content not found" }, { status: 404 });
 
     const { data: contentPiece, error } = await supabase
       .from("content_pieces")
@@ -107,7 +115,7 @@ export async function PATCH(request: Request) {
 
     if (error) return NextResponse.json({ error: "Content not found" }, { status: 404 });
     return NextResponse.json({ success: true, data: contentPiece });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Content update error:", err);
     return NextResponse.json({ error: "Failed to update content" }, { status: 500 });
   }
@@ -128,6 +136,7 @@ export async function DELETE(request: Request) {
     }
 
     const projectIds = await getOwnedProjectIds(supabase, user.id);
+    if (projectIds.length === 0) return NextResponse.json({ error: "Content not found" }, { status: 404 });
 
     const { error } = await supabase
       .from("content_pieces")
@@ -137,7 +146,7 @@ export async function DELETE(request: Request) {
 
     if (error) return NextResponse.json({ error: "Content not found" }, { status: 404 });
     return NextResponse.json({ success: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Content deletion error:", err);
     return NextResponse.json({ error: "Failed to delete content" }, { status: 500 });
   }
@@ -163,6 +172,7 @@ export async function POST(request: Request) {
       }
 
       const projectIds = await getOwnedProjectIds(supabase, user.id);
+      if (projectIds.length === 0) return NextResponse.json({ error: "Content not found" }, { status: 404 });
 
       const { data: original, error: fetchError } = await supabase
         .from("content_pieces")
@@ -197,7 +207,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ error: "Unknown action" }, { status: 400 });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Content operation error:", err);
     return NextResponse.json({ error: "Operation failed" }, { status: 500 });
   }

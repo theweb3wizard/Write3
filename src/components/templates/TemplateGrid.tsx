@@ -3,14 +3,16 @@
 import { useState, useEffect } from "react";
 import TemplateCard from "./TemplateCard";
 
+export type GridTemplate = { id: string; name: string; description: string; platform: string; category: string; is_premium: boolean };
+
 interface TemplateGridProps {
   selectedId?: string;
-  onSelect: (template: any) => void;
+  onSelect: (template: GridTemplate) => void;
   platform?: string;
 }
 
 export default function TemplateGrid({ selectedId, onSelect, platform }: TemplateGridProps) {
-  const [templates, setTemplates] = useState<any[]>([]);
+  const [templates, setTemplates] = useState<GridTemplate[]>([]);
   const [category, setCategory] = useState("");
   const [loading, setLoading] = useState(true);
 

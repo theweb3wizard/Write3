@@ -18,13 +18,13 @@ export default function ContentEditor() {
 
   const [generatedTitle, setGeneratedTitle] = useState("");
   const [generatedBody, setGeneratedBody] = useState("");
-  const [generatedMetadata, setGeneratedMetadata] = useState<any>(null);
+  const [generatedMetadata, setGeneratedMetadata] = useState<{ hashtags?: string[]; mentions?: string[]; thread_count?: number } | undefined>(undefined);
   const [contentId, setContentId] = useState<string | undefined>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState<"template" | "config">("template");
 
-  const handleTemplateSelect = (template: any) => {
+  const handleTemplateSelect = (template: { id: string; platform: string }) => {
     setTemplateId(template.id);
     setPlatform(template.platform);
     setStep("config");
@@ -63,14 +63,14 @@ export default function ContentEditor() {
         throw new Error(json.error || "Generation failed");
       }
 
-      setGeneratedTitle(json.data.title);
-      setGeneratedBody(json.data.body);
-      setGeneratedMetadata(json.data.metadata);
+      setGeneratedTitle(json.data.title as string);
+      setGeneratedBody(json.data.body as string);
+      setGeneratedMetadata(json.data.metadata as { hashtags?: string[]; mentions?: string[]; thread_count?: number } | undefined);
       setContentId(json.data.id);
       toast.success("Content generated successfully");
-    } catch (err: any) {
-      setError(err.message);
-      toast.error(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : String(err));
+      toast.error(err instanceof Error ? err.message : String(err));
     } finally {
       setLoading(false);
     }

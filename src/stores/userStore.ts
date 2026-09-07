@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/client";
 import { create } from "zustand";
+import type { Session } from "@supabase/supabase-js";
 
 export interface UserProfile {
   id: string;
@@ -16,10 +17,10 @@ export interface UserProfile {
 
 interface UserState {
   user: UserProfile | null;
-  session: any | null;
+  session: Session | null;
   status: "loading" | "authenticated" | "unauthenticated";
   setUser: (user: UserProfile | null) => void;
-  setSession: (session: any | null) => void;
+  setSession: (session: Session | null) => void;
   setStatus: (status: "loading" | "authenticated" | "unauthenticated") => void;
   fetchProfile: (userId: string) => Promise<void>;
   logout: () => Promise<void>;

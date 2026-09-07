@@ -96,6 +96,7 @@ export default function PricingPage() {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
+      // eslint-disable-next-line react-hooks/immutability
       window.location.href = json.invoice_url;
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Payment failed";

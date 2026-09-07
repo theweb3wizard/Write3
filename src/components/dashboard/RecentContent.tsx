@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useUserStore } from "@/stores/userStore";
 import { ExternalLink, AtSign, MessageCircle, Send, Newspaper, BookOpen, FileText } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 
-const platformIcons: Record<string, any> = {
+const platformIcons: Record<string, LucideIcon> = {
   twitter: AtSign,
   discord: MessageCircle,
   telegram: Send,
@@ -26,9 +27,11 @@ const platformColors: Record<string, string> = {
   farcaster: "text-neon-cyan",
 };
 
+type RecentItem = { id: string; title: string | null; platform: string; status: string; created_at: string; projects: { name: string } | { name: string }[] | null };
+
 export default function RecentContent() {
   const { user } = useUserStore();
-  const [content, setContent] = useState<any[]>([]);
+  const [content, setContent] = useState<RecentItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -49,7 +52,7 @@ export default function RecentContent() {
         .order("created_at", { ascending: false })
         .limit(5);
 
-      setContent(data || []);
+      setContent((data as RecentItem[]) || []);
       setLoading(false);
     };
     fetchRecent();
@@ -101,7 +104,7 @@ export default function RecentContent() {
                     {item.title || "Untitled"}
                   </p>
                   <p className="text-xs text-gray-500">
-                    {item.projects?.name} &middot; {new Date(item.created_at).toLocaleDateString()}
+                    {(Array.isArray(item.projects) ? item.projects[0]?.name : item.projects?.name) ?? "Project"} &middot; {new Date(item.created_at).toLocaleDateString()}
                   </p>
                 </div>
                 <span className={`text-xs px-2 py-0.5 rounded-full capitalize ${

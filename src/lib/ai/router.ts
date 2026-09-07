@@ -1,4 +1,4 @@
-import { pickModelForTier, type ModelPoolEntry, getFreeModels, getPaidModels } from "./models";
+import { pickModelForTier, type ModelPoolEntry } from "./models";
 
 export type GenerationTier = "free" | "paid" | "degraded";
 
@@ -29,12 +29,24 @@ async function checkOpenRouterBalance(): Promise<number> {
   if (!apiKey) return 0;
 
   try {
-    const response = await fetch("https://openrouter.ai/api/v1/auth/key", {
+    // Use /credits endpoint — /auth/key has no credits field (is_free_tier instead)
+    const res = await fetch("https://openrouter.ai/api/v1/credits", {
       headers: { Authorization: `Bearer ${apiKey}` },
     });
-    if (!response.ok) return 0;
-    const data = await response.json();
-    return data?.data?.credits ?? 0;
+    if (res.ok) {
+      const data = (await res.json()) as { data?: { total_credits?: number; total_usage?: number } };
+      const total = data?.data?.total_credits ?? 0;
+      const used = data?.data?.total_usage ?? 0;
+      return Math.max(0, total - used);
+    }
+    // Fallback to /auth/key heuristic — if free tier, treat as 0
+    const fallback = await fetch("https://openrouter.ai/api/v1/auth/key", {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    if (!fallback.ok) return 0;
+    const d = (await fallback.json()) as { data?: { is_free_tier?: boolean; limit_remaining?: number | null } };
+    if (d?.data?.is_free_tier) return 0;
+    return d?.data?.limit_remaining ?? 0;
   } catch {
     return 0;
   }

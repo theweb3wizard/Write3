@@ -35,9 +35,9 @@ export default function ProfileSection() {
       
       await fetchProfile(user.id);
       toast.success("Profile updated successfully!");
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      toast.error(err.message || "Failed to update profile.");
+      toast.error((err instanceof Error ? err.message : String(err)) || "Failed to update profile.");
     } finally {
       setIsSaving(false);
     }

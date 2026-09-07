@@ -22,21 +22,11 @@ export interface ModelPoolEntry {
 
 export const MODEL_POOL: ModelPoolEntry[] = [
   {
-    id: "openrouter/free",
-    name: "OpenRouter Free",
-    provider: "OpenRouter",
-    providerColor: "text-gray-400",
-    description: "Free tier — best-effort quality, rate-limited",
-    supportsJsonMode: false,
-    tier: "free",
-    costPerGen: 0,
-  },
-  {
-    id: "~google/gemini-flash-latest",
-    name: "Gemini Flash Latest",
-    provider: "Google",
-    providerColor: "text-blue-400",
-    description: "Fast, cheap, great for short-form content",
+    id: "openai/gpt-4o-mini",
+    name: "GPT-4o Mini",
+    provider: "OpenAI",
+    providerColor: "text-emerald-400",
+    description: "Lightweight, smart, good all-rounder — verified free access",
     supportsJsonMode: true,
     tier: "free",
     costPerGen: 0,
@@ -46,10 +36,20 @@ export const MODEL_POOL: ModelPoolEntry[] = [
     name: "DeepSeek Chat",
     provider: "DeepSeek",
     providerColor: "text-yellow-400",
-    description: "Very cheap, solid quality, great fallback",
+    description: "Very cheap, solid quality, great fallback — verified 200",
     supportsJsonMode: true,
     tier: "free",
     costPerGen: 0.0003,
+  },
+  {
+    id: "~google/gemini-flash-latest",
+    name: "Gemini Flash Latest",
+    provider: "Google",
+    providerColor: "text-blue-400",
+    description: "Fast, aliased to gemini-3.8-flash, markdown-wrapped JSON needs strip",
+    supportsJsonMode: true,
+    tier: "free",
+    costPerGen: 0,
   },
   {
     id: "openai/gpt-4o-mini",
@@ -121,10 +121,10 @@ export function pickModelForTier(tier: "free" | "paid" | "degraded", preferred?:
     if (model && model.tier === "paid") return model;
   }
   if (tier === "paid") {
-    return getModelById("openai/gpt-4o-mini") || MODEL_POOL[3];
+    return getModelById("openai/gpt-4o-mini") ?? MODEL_POOL[0];
   }
   if (tier === "degraded") {
-    return getModelById("deepseek/deepseek-chat") || MODEL_POOL[2];
+    return getModelById("deepseek/deepseek-chat") ?? MODEL_POOL[1];
   }
-  return getModelById("~google/gemini-flash-latest") || MODEL_POOL[1];
+  return getModelById("openai/gpt-4o-mini") ?? MODEL_POOL[0];
 }

@@ -29,7 +29,7 @@ export async function GET(request: Request) {
     if (error) throw error;
 
     return NextResponse.json({ success: true, data: templates });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Templates fetch error:", err);
     return NextResponse.json({ error: "Failed to fetch templates" }, { status: 500 });
   }

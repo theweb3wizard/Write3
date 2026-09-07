@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sparkles, ArrowRight, Shield, Zap, Check } from "lucide-react";
+import { Sparkles, ArrowRight, Check } from "lucide-react";
 
 // Extractable 40-60 word definition blocks for AI citation
 const definition = "Write3 is a compliance-safe AI voice clone for Web3 content creators. It generates authentic, on-brand content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in SEC/FCA guardrails that flag risky language before you publish. Pay with USDC on Solana. No subscriptions.";

@@ -31,7 +31,7 @@ export async function GET(request: Request) {
     if (error) throw error;
 
     return NextResponse.json({ success: true, data: profiles });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Voice profiles fetch error:", err);
     return NextResponse.json({ error: "Failed to fetch voice profiles" }, { status: 500 });
   }
@@ -113,7 +113,7 @@ ${training_data.substring(0, 10000)}`,
     if (error) throw error;
 
     return NextResponse.json({ success: true, data: profile }, { status: 201 });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Voice profile creation error:", err);
     return NextResponse.json({ error: "Failed to create voice profile" }, { status: 500 });
   }
@@ -141,7 +141,7 @@ export async function DELETE(request: Request) {
 
     if (error) return NextResponse.json({ error: "Voice profile not found" }, { status: 404 });
     return NextResponse.json({ success: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Voice profile deletion error:", err);
     return NextResponse.json({ error: "Failed to delete voice profile" }, { status: 500 });
   }

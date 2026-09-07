@@ -60,8 +60,8 @@ export default function ProjectForm({ onClose, onCreated }: ProjectFormProps) {
 
       toast.success("Project created");
       onCreated();
-    } catch (err: any) {
-      toast.error(err.message);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : String(err));
     }
     setSubmitting(false);
   };

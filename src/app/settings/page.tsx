@@ -32,9 +32,9 @@ export default function SettingsPage() {
       await logout();
       toast.success("Account deleted successfully.");
       router.push("/auth/login");
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Delete account error:", err);
-      toast.error(err.message || "An error occurred during account deletion.");
+      toast.error((err instanceof Error ? err.message : String(err)) || "An error occurred during account deletion.");
     } finally {
       setIsDeleting(false);
       setShowConfirm(false);
