@@ -2,6 +2,11 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  // This exact maintenance endpoint only returns 503. Restore authenticated
+  // checkout routing when invoice creation is restored.
+  if (request.nextUrl.pathname === "/api/payments/create-invoice") {
+    return NextResponse.next();
+  }
   let supabaseResponse = NextResponse.next({
     request,
   });

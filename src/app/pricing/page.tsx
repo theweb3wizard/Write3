@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import MarketingLayout from "@/components/layout/MarketingLayout";
 import { Check, Zap, Shield } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useUserStore } from "@/stores/userStore";
 
 const packs = [
   {
@@ -58,8 +56,8 @@ const packs = [
 
 const pricingFaqs = [
   { q: "How does Write3 credit pricing work?", a: "Write3 uses prepaid credits instead of subscriptions. Free tier includes 25 generations per month. Paid packs start at $10 USDC for 100 credits. Each content generation costs 1 credit. Credits never expire." },
-  { q: "Can I pay with a credit card?", a: "No. Write3 accepts USDC on the Solana blockchain only. Transaction fees are ~$0.0003 per payment — significantly less than credit card processing fees." },
-  { q: "What happens when I run out of credits?", a: "You keep your account and generated content. Buy another credit pack anytime — credits never expire and roll over." },
+  { q: "Can I pay with a credit card?", a: "New credit purchases are temporarily unavailable. Existing credits and free usage remain available." },
+  { q: "What happens when I run out of credits?", a: "You keep your account and generated content. New credit purchases are temporarily unavailable." },
   { q: "Is there a discount for buying more credits?", a: "The Creator pack (500 credits for $35) is the best value at $0.07 per generation, compared to $0.10 per generation in the Starter pack." },
 ];
 
@@ -75,34 +73,9 @@ const pricingFaqSchema = {
 
 export default function PricingPage() {
   const router = useRouter();
-  const { user } = useUserStore();
-  const [loading, setLoading] = useState<string | null>(null);
 
   const handleFree = () => {
     router.push("/auth/login");
-  };
-
-  const handleBuy = async (credits: number) => {
-    if (!user) {
-      router.push("/auth/login");
-      return;
-    }
-    setLoading(`${credits}`);
-    try {
-      const res = await fetch("/api/payments/create-invoice", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ credits }),
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error);
-      // eslint-disable-next-line react-hooks/immutability
-      window.location.href = json.invoice_url;
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Payment failed";
-      alert(message);
-    }
-    setLoading(null);
   };
 
   return (
@@ -111,12 +84,11 @@ export default function PricingPage() {
       <div className="max-w-7xl mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-white mb-4">
-            Pay Once. <br />
-            <span className="text-gradient">Create Forever.</span>
+            Credit Purchases <br />
+            <span className="text-gradient">Temporarily Paused.</span>
           </h1>
           <p className="text-gray-400 max-w-xl mx-auto">
-            Buy credits in USDC on Solana. No subscriptions, no recurring charges.
-            Credits never expire.
+            New credit purchases are temporarily unavailable while we verify payment processing. Existing credits and free usage remain available.
           </p>
         </div>
 
@@ -159,8 +131,8 @@ export default function PricingPage() {
                 </button>
               ) : (
                 <button
-                  onClick={() => handleBuy(pack.credits)}
-                  disabled={loading === `${pack.credits}`}
+                  disabled
+                  aria-disabled="true"
                   className={`w-full mb-6 py-2.5 rounded-lg text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50 ${
                     pack.popular
                       ? "bg-gradient-premium text-white hover:opacity-90"
@@ -168,7 +140,7 @@ export default function PricingPage() {
                   }`}
                 >
                   <Zap className="h-4 w-4" />
-                  {loading === `${pack.credits}` ? "Opening..." : pack.cta}
+                  Purchases paused
                 </button>
               )}
 
@@ -188,8 +160,8 @@ export default function PricingPage() {
           <div className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-success/20 bg-success/5 mb-8">
             <Shield className="h-5 w-5 text-success" />
             <div className="text-left">
-              <p className="text-sm font-semibold text-white">Pay with USDC on Solana</p>
-              <p className="text-xs text-gray-500">~$0.0003 transaction fee. No credit card required.</p>
+              <p className="text-sm font-semibold text-white">USDC checkout paused</p>
+              <p className="text-xs text-gray-500">New purchases are not being accepted.</p>
             </div>
           </div>
         </div>
