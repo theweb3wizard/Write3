@@ -1,4 +1,5 @@
 "use client";
+import { WORKSPACE_MAINTENANCE } from "@/lib/workspace-maintenance";
 
 import { useState, useEffect } from "react";
 import { Copy, Check, RefreshCw, ExternalLink, MessageCircle, AlertTriangle } from "lucide-react";
@@ -214,12 +215,12 @@ export default function PreviewPanel({
       <div className="px-4 pb-4 flex gap-2 border-t border-card-border pt-4">
         <button
           onClick={handlePublishDiscord}
-          disabled={!discordConnected || !contentId || publishing}
+          disabled={WORKSPACE_MAINTENANCE || !discordConnected || !contentId || publishing}
           className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-neon-cyan/10 text-neon-cyan border border-neon-cyan/20 hover:bg-neon-cyan/20"
           title={!discordConnected ? "Set up Discord webhook in Settings" : "Post to Discord"}
         >
           <MessageCircle className="h-3.5 w-3.5" />
-          {publishing ? "Posting..." : "Post to Discord"}
+          Discord publishing paused
         </button>
       </div>
     </div>

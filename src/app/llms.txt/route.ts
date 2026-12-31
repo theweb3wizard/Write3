@@ -6,9 +6,9 @@ export async function GET() {
 
   const content = `# Write3 — AI Writing Assistant for Web3 Content
 
-Write3 is a beta drafting tool for community managers, DAO contributors and marketing teams. It turns supplied project facts into editable draft content using a selected channel format and an optional reusable writing profile. AI drafts require human review and fact-checking.
+Write3 offers a free browser-local Release Draft Desk for Web3 project updates. Its AI workspace, new registrations, external publishing and paid purchases are temporarily paused. Existing accounts can access saved content and account controls.
 
-## Features
+## Planned AI workspace features (paused)
 
 - Voice profiles: analyze writing samples you have permission to use; save a tone and style profile for reuse. No measured tone accuracy is claimed.
 - Supported draft formats: Twitter/X, Discord, Reddit, Telegram, Farcaster, blog and newsletter. Select one format per generation.
@@ -23,9 +23,9 @@ Write3 is a beta drafting tool for community managers, DAO contributors and mark
 
 ## Pricing
 
-New paid credit purchases are temporarily unavailable while payment processing is verified. The prices below describe planned packs, not an active checkout.
+New paid credit purchases are temporarily unavailable while payment processing is verified. The prices below describe planned packs, not an active checkout. AI generation is paused too.
 
-- Free: up to 25 generations per 30-day period.
+- Free: Release Draft Desk available; planned 25 AI generations per 30-day period currently paused.
 - Starter: $10 for 100 paid generation credits, before fees.
 - Creator: $35 for 500 paid generation credits, before fees.
 - Designed as one-time prepaid credit packs, not recurring subscriptions. Payment in USDC on Solana via NOWPayments once verified.

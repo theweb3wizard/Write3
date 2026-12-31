@@ -1,6 +1,8 @@
+import { WORKSPACE_MAINTENANCE } from "@/lib/workspace-maintenance";
 import { NextResponse } from "next/server";
 
 export async function GET() {
+  if (WORKSPACE_MAINTENANCE) return NextResponse.json({status:"maintenance",releaseDraftDesk:"available",aiGeneration:"paused",checkout:"paused"},{headers:{"Cache-Control":"no-store"}});
   const checks: Record<string, string> = {};
   let status: "ok" | "degraded" = "ok";
 

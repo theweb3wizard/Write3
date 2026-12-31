@@ -1,4 +1,5 @@
 "use client";
+import { WORKSPACE_MAINTENANCE } from "@/lib/workspace-maintenance";
 
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
@@ -118,11 +119,11 @@ export default function ContentEditor() {
 
               <button
                 onClick={handleGenerate}
-                disabled={loading || !projectId || !topic}
+                disabled={WORKSPACE_MAINTENANCE || loading || !projectId || !topic}
                 className="w-full mt-6 flex items-center justify-center gap-2 rounded-lg bg-gradient-premium px-4 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Sparkles className={`h-4 w-4 ${loading ? "animate-pulse" : ""}`} />
-                {loading ? "Generating..." : "Generate Content"}
+                AI generation paused
               </button>
             </div>
           </div>

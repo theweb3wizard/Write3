@@ -4,7 +4,7 @@ import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 import { Shield, Sparkles, Building2, Zap } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = {alternates: {canonical: "/about"},
   title: "About Us",
   description: "Write3 is an AI writing assistant for Web3 content creators. Our platform prepares channel-specific drafts for crypto communities with built-in risky-language keyword checks. ",
 };
@@ -33,7 +33,7 @@ export default function AboutPage() {
 
       <main className="max-w-4xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-white mb-2">About Write3</h1>
-        <p className="text-sm text-gray-500 mb-10">AI writing assistant for Web3 content creators</p>
+        <p className="text-sm text-gray-500 mb-4">Drafting for Web3 content creators</p><p role="status" className="text-warning text-sm mb-10">The AI workspace, new registration, direct publishing and checkout are paused. The free browser-local <Link href="/preview" className="underline">Release Draft Desk</Link> is available.</p>
 
         <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
           <section>
@@ -65,7 +65,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Shield className="h-4 w-4 text-success flex-shrink-0 mt-0.5" />
-                <span><strong className="text-white">USDC on Solana:</strong> New credit purchases are temporarily unavailable while payment processing is verified. Existing credits and free usage remain available.</span>
+                <span><strong className="text-white">USDC on Solana:</strong> New credit purchases are temporarily unavailable while payment processing is verified. Existing credit records are retained; AI generation is paused.</span>
               </li>
               <li className="flex items-start gap-3">
                 <Sparkles className="h-4 w-4 text-neon-cyan flex-shrink-0 mt-0.5" />

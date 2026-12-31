@@ -9,7 +9,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Logo className="mb-4" />
             <p className="text-sm text-gray-500">
-              AI-powered Web3 content generation for communities that build the future.
+              Free browser-local release drafting. AI workspace paused.
             </p>
           </div>
 
@@ -27,7 +27,7 @@ export default function Footer() {
             <div className="space-y-2">
               <Link href="/about" className="block text-sm text-gray-500 hover:text-gray-300 transition">About Us</Link>
               <Link href="/auth/login" className="block text-sm text-gray-500 hover:text-gray-300 transition">Dashboard</Link>
-              <Link href="/auth/login" className="block text-sm text-gray-500 hover:text-gray-300 transition">Get Started</Link>
+              <Link href="/preview" className="block text-sm text-gray-500 hover:text-gray-300 transition">Free Draft Desk</Link>
             </div>
           </div>
 

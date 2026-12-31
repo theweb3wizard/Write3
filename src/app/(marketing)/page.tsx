@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Sparkles, ArrowRight, Check } from "lucide-react";
 
-// Extractable 40-60 word definition blocks for AI citation
-const definition = "Write3 helps Web3 teams turn project updates into channel-specific drafts. Start with your own facts and writing samples, choose a format, review the draft and copy it to your community or publish to Discord using a connected webhook. Try the free Release Draft Desk now; new credit purchases are temporarily unavailable.";
+export const metadata: Metadata = {alternates:{canonical:"/"}};
+
+// Extractable definition block for AI citation
+const definition = "Use Write3’s free Release Draft Desk to turn a project update, evidence, limitation and source link into a structured draft for X or Discord, directly in your browser. No account, AI calls or payment needed.";
 
 const features = [
   { title: "Reusable Brand Voice", description: "Add several writing samples you have permission to use. Write3 analyzes tone, vocabulary and patterns to create a reusable profile you can select when generating a draft." },
@@ -14,10 +17,10 @@ const features = [
 ];
 
 const stats = [
-  { value: "7", label: "Supported draft formats" },
-  { value: "25", label: "Free generations per 30-day period" },
-  { value: "1", label: "Credit per paid generation" },
-  { value: "$0", label: "Free-tier plan price" },
+  { value: "7", label: "Planned AI draft formats (paused)" },
+  { value: "25", label: "Planned AI generations per 30-day period (paused)" },
+  { value: "1", label: "Planned credit per paid generation" },
+  { value: "$0", label: "Release Draft Desk price" },
 ];
 
 const platforms = ["Twitter/X", "Discord", "Reddit", "Telegram", "Farcaster", "Blog", "Newsletter"];
@@ -34,12 +37,12 @@ const comparisonData = [
 ];
 
 const faqs = [
-  { q: "What is Write3 and who is it for?", a: "Write3 is an AI writing assistant for Web3 community managers, DAO contributors and marketing teams. It combines project context, voice profiles, and channel-specific drafting prompts. You review and fact-check the result before publishing." },
+  { q: "What is Write3 and who is it for?", a: "The free Release Draft Desk combines supplied release details into editable templates for project operators, DAO contributors and marketing teams. Its separate AI workspace is in maintenance." },
   { q: "How does a writing voice profile work?", a: "Add writing samples you have permission to use. Write3 creates a profile describing tone, vocabulary, sentence structure, emoji usage and technical depth. Select that profile when drafting; generated text may still need editing." },
   { q: "Can Write3 establish legal compliance for regulated content?", a: "No. Write3 flags selected phrases in generated text, such as 'guaranteed returns' and 'price prediction'. It does not verify factual claims, assess legal obligations or replace professional review. Always have appropriate reviewers approve regulated communications." },
   { q: "What platforms does Write3 support?", a: "Choose one draft format at a time for Twitter/X, Discord, Reddit, Telegram, Farcaster, blog posts or newsletters. Channel-specific prompts guide the draft; check its length, links and formatting yourself." },
   { q: "How does Write3 pricing work?", a: "The free tier is designed for 25 generations per 30-day period. Paid credit packs are priced at $10 for 100 credits or $35 for 500 credits, before provider and network fees. New purchases are temporarily unavailable." },
-  { q: "Can I publish directly from Write3?", a: "Discord is the direct publishing integration. Connect your Discord webhook in Settings, review the draft, then publish from the editor. Copy drafts to other platforms manually." },
+  { q: "Can I publish directly from Write3?", a: "Direct Discord publishing is temporarily paused. Copy reviewed drafts manually from the free Release Draft Desk." },
   { q: "What AI models power Write3?", a: "Write3 uses OpenRouter to route generation requests to configured model providers. Model availability, speed and output quality may vary. Never include secrets or confidential material in your prompts or writing samples." },
   { q: "Do I need a recurring subscription?", a: "No. The current paid credit packs are designed as one-time purchases. Credits are stored in the account balance and are not subject to the free quota reset." },
 ];
@@ -72,8 +75,8 @@ export default function LandingPage() {
             <span className="text-xl font-bold text-white inline-flex items-center gap-2">Write3<span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-warning/10 text-warning border border-warning/20">Beta</span></span>
             <div className="flex items-center gap-4">
               <Link href="/auth/login" className="text-sm text-gray-400 hover:text-white transition">Sign In</Link>
-              <Link href="/auth/login" className="inline-flex items-center gap-2 rounded-lg bg-gradient-premium px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
-                Start Free
+              <Link href="/preview" className="inline-flex items-center gap-2 rounded-lg bg-gradient-premium px-4 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
+                Open Draft Desk
               </Link>
             </div>
           </div>
@@ -83,7 +86,7 @@ export default function LandingPage() {
         <section className="max-w-5xl mx-auto px-4 py-24 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-electric-indigo/10 border border-electric-indigo/20 text-sm text-electric-indigo mb-8">
             <Sparkles className="h-4 w-4" />
-            AI Drafting for Web3 Teams
+            Free announcement drafting for Web3 teams
           </div>
 
           <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
@@ -96,18 +99,19 @@ export default function LandingPage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/auth/login" className="inline-flex items-center gap-2 rounded-xl bg-gradient-premium px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
-              Start Free <ArrowRight className="h-4 w-4" />
+            <Link href="/preview" className="inline-flex items-center gap-2 rounded-xl bg-gradient-premium px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
+              Open Draft Desk <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/preview" className="inline-flex items-center gap-2 rounded-xl border border-card-border px-6 py-3 text-sm font-semibold text-gray-300 hover:text-white hover:border-gray-500/30 transition">
-              Try the free draft desk
+            <Link href="/auth/login" className="inline-flex items-center gap-2 rounded-xl border border-card-border px-6 py-3 text-sm font-semibold text-gray-300 hover:text-white hover:border-gray-500/30 transition">
+              Existing account sign in
             </Link>
           </div>
 
+          <p role="status" className="mt-6 text-sm text-warning">AI workspace, new registration, external publishing and paid purchases are temporarily paused. Existing accounts can still sign in for saved content and account controls.</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <span className="px-3 py-1.5 rounded-full bg-success/10 border border-success/20 text-xs text-success">Keyword Warnings</span>
-            <span className="px-3 py-1.5 rounded-full bg-neon-cyan/10 border border-neon-cyan/20 text-xs text-neon-cyan">Voice Profiles</span>
-            <span className="px-3 py-1.5 rounded-full bg-electric-indigo/10 border border-electric-indigo/20 text-xs text-electric-indigo">Discord Publishing</span>
+            <span className="px-3 py-1.5 rounded-full bg-neon-cyan/10 border border-neon-cyan/20 text-xs text-neon-cyan">Source + Limitations</span>
+            <span className="px-3 py-1.5 rounded-full bg-electric-indigo/10 border border-electric-indigo/20 text-xs text-electric-indigo">Discord Drafts</span>
             <span className="px-3 py-1.5 rounded-full bg-warning/10 border border-warning/20 text-xs text-warning">Purchases paused</span>
           </div>
 
@@ -132,8 +136,8 @@ export default function LandingPage() {
 
         {/* Draft workflow and reviewer responsibilities */}
         <section className="max-w-4xl mx-auto px-4 pb-20">
-          <h2 className="text-2xl font-bold text-white text-center mb-2">What Write3 Does. What You Review.</h2>
-          <p className="text-gray-400 text-center max-w-xl mx-auto mb-8 text-sm">Keep your facts, tone and editorial decisions in your hands while the tool prepares the draft.</p>
+          <h2 className="text-2xl font-bold text-white text-center mb-2">Existing workspace capabilities — paused</h2>
+          <p className="text-gray-400 text-center max-w-xl mx-auto mb-8 text-sm">These are intended beta AI-workspace capabilities. Only the browser-local Release Draft Desk is available to new users right now.</p>
           <div className="rounded-xl border border-card-border bg-card overflow-hidden">
             <table className="w-full text-sm">
               <thead>
@@ -162,8 +166,8 @@ export default function LandingPage() {
 
         {/* Features */}
         <section id="features" className="max-w-7xl mx-auto px-4 pb-20">
-          <h2 className="text-3xl font-bold text-white text-center mb-4">Built for Web3 Communities</h2>
-          <p className="text-gray-400 text-center max-w-xl mx-auto mb-12 text-sm">Drafting prompts for DeFi, NFTs, DAOs and blockchain communities.</p>
+          <h2 className="text-3xl font-bold text-white text-center mb-4">The AI workspace roadmap</h2>
+          <p className="text-gray-400 text-center max-w-xl mx-auto mb-12 text-sm">AI generation and external publishing are paused pending verification.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f) => (
               <div key={f.title} className="rounded-xl border border-card-border bg-card p-6 hover:border-electric-indigo/30 transition">
@@ -176,8 +180,8 @@ export default function LandingPage() {
 
         {/* How It Works */}
         <section className="max-w-5xl mx-auto px-4 pb-20">
-          <h2 className="text-3xl font-bold text-white text-center mb-4">Three Steps to Better Web3 Content</h2>
-          <p className="text-gray-400 text-center max-w-xl mx-auto mb-12">Clone your voice. Review flagged wording. Publish when ready.</p>
+          <h2 className="text-3xl font-bold text-white text-center mb-4">Planned AI workspace workflow</h2>
+          <p className="text-gray-400 text-center max-w-xl mx-auto mb-12">These capabilities are temporarily paused. The free Draft Desk remains available.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="h-12 w-12 rounded-full bg-electric-indigo/10 flex items-center justify-center mx-auto mb-4">
@@ -226,9 +230,9 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-br from-electric-indigo/5 via-transparent to-neon-cyan/5 pointer-events-none" />
             <div className="relative">
               <h2 className="text-3xl font-bold text-white mb-4">Your Voice. Your Editorial Control.</h2>
-              <p className="text-gray-400 max-w-lg mx-auto mb-8">Start with the free plan. New credit purchases are temporarily unavailable. Try the free draft desk.</p>
-              <Link href="/auth/login" className="inline-flex items-center gap-2 rounded-xl bg-gradient-premium px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
-                Start Free <ArrowRight className="h-4 w-4" />
+              <p className="text-gray-400 max-w-lg mx-auto mb-8">The public Release Draft Desk is free. AI generation and credit purchases are paused.</p>
+              <Link href="/preview" className="inline-flex items-center gap-2 rounded-xl bg-gradient-premium px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
+                Open Draft Desk <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>

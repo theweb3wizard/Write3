@@ -1,7 +1,10 @@
+import { isPausedWorkspaceRequest, WORKSPACE_PAUSED } from "@/lib/workspace-maintenance";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  if (isPausedWorkspaceRequest(request.nextUrl.pathname, request.method)) return NextResponse.json({error: WORKSPACE_PAUSED}, {status: 503, headers: {"Cache-Control":"no-store"}});
+
   // This exact maintenance endpoint only returns 503. Restore authenticated
   // checkout routing when invoice creation is restored.
   if (request.nextUrl.pathname === "/api/payments/create-invoice") {

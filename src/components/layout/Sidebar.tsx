@@ -9,7 +9,7 @@ import CommandPalette from "@/components/ui/CommandPalette";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/generate", label: "Generate", icon: FileText },
+  { href: "/preview", label: "Free Draft Desk", icon: FileText },
   { href: "/library", label: "Library", icon: Library },
   { href: "/insights", label: "Insights", icon: BarChart3 },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -100,7 +100,7 @@ export default function Sidebar() {
               className="flex items-center gap-2 w-full px-3 py-2.5 rounded-lg bg-gradient-premium text-white text-sm font-semibold hover:opacity-90 transition-opacity"
             >
               <Zap className="h-4 w-4" />
-              Buy Credits
+              Purchase status
             </Link>
           )}
 

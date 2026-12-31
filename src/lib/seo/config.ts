@@ -9,7 +9,7 @@ export const organizationSchema = {
   url: appUrl,
   logo: `${appUrl}/icon.svg`,
   description:
-    "AI writing assistant for Web3 communities with reusable voice profiles, channel-specific drafts and keyword warnings for human review.",
+    "Free browser-local release drafting for Web3 communities. AI workspace paused.",
   sameAs: [
     "https://github.com/theweb3wizard/Write3",
   ],
@@ -22,18 +22,18 @@ export const softwareAppSchema = {
   operatingSystem: "Web",
   applicationCategory: "WebApplication",
   description:
-    "Generate Web3 drafts using reusable voice profiles and channel prompts; check selected risk-language keywords and review before publishing.",
+    "Build editable Web3 release drafts with supplied facts, sources and limitations. No live AI; AI workspace paused.",
   offers: [
-    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free — 25 generations per 30-day period" },
+    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free browser-local Release Draft Desk" },
   ],
   featureList: [
-    "Reusable writing voice profile from samples",
+    "Editable release drafts from supplied facts and limitations",
     "Selected risk-language keyword warnings; not legal clearance",
-    "Channel-specific drafting prompts (Twitter, Discord, Reddit, Telegram, Blog, Newsletter)",
-    "One-click publish to Discord via webhook",
+    "X and Discord template outputs",
+    "Manual copy/download after editorial review",
     "Free browser-local release draft desk",
     "New paid credit purchases are temporarily unavailable",
-    "Voice profile library across projects",
+    "AI workspace, account registration and external publishing paused",
   ],
 };
 
@@ -79,7 +79,7 @@ export function howToSchema(steps: { name: string; text: string }[]) {
 
 export const defaultMetadata = {
   description:
-    "Prepare Web3 announcement drafts for X and Discord with a free browser-local release desk. Try reusable writing profiles in the AI workspace. Human review required.",
+    "Prepare Web3 announcement drafts for X and Discord with a free browser-local release desk. AI workspace and paid purchases temporarily paused. Human review required.",
   keywords: [
     "Web3 content generator",
     "AI writing tool for crypto",
