@@ -9,13 +9,13 @@ const packs = [
     name: "Free",
     price: "$0",
     period: "/month",
-    description: "Try all features, no wallet needed.",
+    description: "Try drafting without buying credits.",
     credits: 25,
     tier: "free",
     features: [
-      "25 content generations per month",
-      "All platforms (Twitter, Discord, Telegram, Blog, Newsletter)",
-      "Basic templates",
+      "25 content generations per 30-day period",
+      "Seven selectable draft formats",
+      "Writing profiles and templates",
     ],
     cta: "Get Started",
     popular: false,
@@ -29,9 +29,9 @@ const packs = [
     tier: "starter",
     features: [
       "100 content generations",
-      "All platforms + Farcaster",
+      "Seven selectable draft formats",
       "Brand voice training",
-      "Credits never expire",
+      "Purchased balance is separate from the free quota",
     ],
     cta: "Buy 100 Credits",
     popular: false,
@@ -45,8 +45,8 @@ const packs = [
     tier: "creator",
     features: [
       "500 content generations",
-      "Everything in Starter, plus:",
-      "Priority AI routing",
+      "Same drafting features as Starter",
+      "Paid AI models when available",
       "Best value — 7¢ per generation",
     ],
     cta: "Buy 500 Credits",
@@ -55,7 +55,7 @@ const packs = [
 ];
 
 const pricingFaqs = [
-  { q: "How does Write3 credit pricing work?", a: "Write3 uses prepaid credits instead of subscriptions. Free tier includes 25 generations per month. Paid packs start at $10 USDC for 100 credits. Each content generation costs 1 credit. Credits never expire." },
+  { q: "How does Write3 credit pricing work?", a: "Write3 uses prepaid credits instead of subscriptions. Free tier includes 25 generations per month. Planned packs are $10 for 100 credits and $35 for 500 before fees. Purchases are currently paused." },
   { q: "Can I pay with a credit card?", a: "New credit purchases are temporarily unavailable. Existing credits and free usage remain available." },
   { q: "What happens when I run out of credits?", a: "You keep your account and generated content. New credit purchases are temporarily unavailable." },
   { q: "Is there a discount for buying more credits?", a: "The Creator pack (500 credits for $35) is the best value at $0.07 per generation, compared to $0.10 per generation in the Starter pack." },

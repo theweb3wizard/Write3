@@ -4,7 +4,7 @@ import Logo from "@/components/ui/Logo";
 
 export const metadata: Metadata = {
   title: "Refund Policy",
-  description: "Write3 refund policy — 14-day refund window for unused credit purchases on USDC. Credits never expire. Refund requests processed within 5-10 business days.",
+  description: "Write3 refund policy — Read the existing refund policy for USDC credit purchases.",
 };
 
 export default function RefundPage() {
@@ -25,7 +25,7 @@ export default function RefundPage() {
         <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
           <section>
             <h2 className="text-lg font-semibold text-white mb-3">1. Credit Purchases</h2>
-            <p className="mb-3">Write3 operates on a prepaid credit system. When you purchase credits, you receive immediate access to those credits for content generation.</p>
+            <p className="mb-3">Write3 operates on a prepaid credit system. When you purchase credits, credits are added after the payment is confirmed and matched to the order.</p>
             <p className="mb-3">If you are unsatisfied with your credit purchase, you may request a refund within <strong className="text-white">14 days</strong> of purchase, provided you have used less than 25% of the purchased credits. Refund requests made after 14 days will be evaluated on a case-by-case basis.</p>
             <p>To request a refund, contact our support team at <strong className="text-white">support@write3.app</strong> with your account email and transaction details. Refunds will be processed within 5-10 business days.</p>
           </section>

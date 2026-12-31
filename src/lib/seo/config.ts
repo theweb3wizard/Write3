@@ -9,7 +9,7 @@ export const organizationSchema = {
   url: appUrl,
   logo: `${appUrl}/icon.svg`,
   description:
-    "Compliance-safe AI writing tool for Web3 communities. Generate authentic content for Twitter, Discord, Reddit, and Telegram with built-in SEC/FCA guardrails.",
+    "AI writing assistant for Web3 communities with reusable voice profiles, channel-specific drafts and keyword warnings for human review.",
   sameAs: [
     "https://github.com/theweb3wizard/Write3",
   ],
@@ -22,20 +22,18 @@ export const softwareAppSchema = {
   operatingSystem: "Web",
   applicationCategory: "WebApplication",
   description:
-    "Compliance-safe AI voice clone for Web3 content generation. Auto-format for Twitter, Discord, Reddit. SEC/FCA guardrails. Pay with USDC.",
+    "Generate Web3 drafts using reusable voice profiles and channel prompts; check selected risk-language keywords and review before publishing.",
   offers: [
-    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free — 25 generations/month" },
-    { "@type": "Offer", price: "10", priceCurrency: "USD", description: "Starter — 100 credits, one-time" },
-    { "@type": "Offer", price: "35", priceCurrency: "USD", description: "Creator — 500 credits, 7¢/gen" },
+    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free — 25 generations per 30-day period" },
   ],
   featureList: [
-    "AI voice cloning from 3-5 writing samples",
-    "Compliance guardrails — SEC/FCA term filtering",
-    "Multi-platform native formatting (Twitter, Discord, Reddit, Telegram, Blog, Newsletter)",
+    "Reusable writing voice profile from samples",
+    "Selected risk-language keyword warnings; not legal clearance",
+    "Channel-specific drafting prompts (Twitter, Discord, Reddit, Telegram, Blog, Newsletter)",
     "One-click publish to Discord via webhook",
-    "USDC on Solana payments — no credit card needed",
-    "Credit-based pricing — never expires",
-    "Voice profile library — one profile per project",
+    "Free browser-local release draft desk",
+    "New paid credit purchases are temporarily unavailable",
+    "Voice profile library across projects",
   ],
 };
 
@@ -69,7 +67,7 @@ export function howToSchema(steps: { name: string; text: string }[]) {
     "@context": "https://schema.org",
     "@type": "HowTo",
     name: "How to Generate Web3 Content with AI Voice Cloning",
-    description: "Train Write3 on your brand voice and generate compliance-safe content for any platform in three steps.",
+    description: "Train Write3 on your brand voice and generate draft content with keyword warnings for any platform in three steps.",
     step: steps.map((s, i) => ({
       "@type": "HowToStep",
       position: i + 1,
@@ -81,29 +79,29 @@ export function howToSchema(steps: { name: string; text: string }[]) {
 
 export const defaultMetadata = {
   description:
-    "Write3 clones your brand voice and generates compliance-safe Web3 content for Twitter, Discord, and Reddit. Pay with USDC on Solana. Built-in SEC/FCA guardrails. No generic AI copy.",
+    "Prepare Web3 announcement drafts for X and Discord with a free browser-local release desk. Try reusable writing profiles in the AI workspace. Human review required.",
   keywords: [
     "Web3 content generator",
     "AI writing tool for crypto",
     "crypto content creation platform",
     "AI voice clone for Web3",
-    "compliance-safe AI writing",
-    "SEC compliant crypto content",
+    "AI writing with keyword warnings",
+    "crypto content review",
     "crypto Twitter thread generator",
     "Discord announcement generator",
     "Reddit post generator for crypto",
     "DeFi content marketing tool",
     "DAO communication tool",
     "NFT project content generator",
-    "USDC payment content tool",
+    "Web3 release note announcement template",
     "Solana content generator",
     "blockchain content creation",
     "crypto community management tool",
-    "AI content with SEC guardrails",
+    "AI drafts for human review",
     "Web3 marketing automation",
     "token launch announcement tool",
     "crypto newsletter generator",
   ],
 };
 
-export const siteTitle = "Write3 | Compliance-Safe AI Voice Clone for Web3 Content";
+export const siteTitle = "Write3 | AI Writing Assistant for Web3 Content";
