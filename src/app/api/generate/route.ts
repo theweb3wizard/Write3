@@ -4,7 +4,6 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { generateContent } from "@/lib/ai/content-generation";
 import { resolveGenerationConfig } from "@/lib/ai/router";
-import { canGenerate, resetFreeUsage } from "@/lib/subscription/guards";
 import { rateLimit, getClientIp } from "@/lib/utils/rate-limit";
 import { z } from "zod";
 
@@ -20,7 +19,9 @@ const GenerateSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  if (WORKSPACE_MAINTENANCE) return NextResponse.json({ error: WORKSPACE_PAUSED }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  if (WORKSPACE_MAINTENANCE) return NextResponse.json({ error: WORKSPACE_PAUSED }, {status:503,headers:{"Cache-Control":"no-store"}});
+  let reservation: string | null = null;
+  let savedOutput = false;
   try {
     const ip = getClientIp(request);
     const rl = rateLimit(`generate:${ip}`, 10, 60_000);
@@ -43,23 +44,6 @@ export async function POST(request: Request) {
     }
 
     const { project_id, template_id, platform, content_type, tone, voice_profile_id, topic, key_points } = parsed.data;
-
-    const { data: userProfile } = await supabase
-      .from("users")
-      .select("credit_balance, free_generations_used, free_generations_reset_at, total_generations")
-      .eq("id", user.id)
-      .single();
-
-    if (!userProfile) {
-      return NextResponse.json({ error: "User profile not found" }, { status: 404 });
-    }
-
-    const generationCheck = canGenerate(userProfile);
-    if (!generationCheck.allowed) {
-      return NextResponse.json({
-        error: generationCheck.reason,
-      }, { status: 403 });
-    }
 
     const { data: project } = await supabase
       .from("projects")
@@ -95,6 +79,7 @@ export async function POST(request: Request) {
       if (vp && vp.project_id !== project_id) {
         return NextResponse.json({ error: "Voice profile does not belong to this project" }, { status: 403 });
       }
+      if (!vp) return NextResponse.json({ error: "Voice profile not found" }, { status: 404 });
       voiceProfile = vp;
     }
 
@@ -107,8 +92,15 @@ export async function POST(request: Request) {
       ...(template.variables as Record<string, string> || {}),
     };
 
-    // Resolve model routing based on user's credit balance
-    const genConfig = await resolveGenerationConfig(userProfile.credit_balance);
+    const adminClient = createAdminClient();
+    const { data: claim, error: claimError } = await adminClient.rpc("reserve_generation", { p_user_id: user.id });
+    if (claimError) throw new Error("Generation is temporarily unavailable");
+    if (!claim) return NextResponse.json({ error: "No generations remaining. Purchase credits or wait for your monthly reset." }, { status: 403 });
+    reservation = claim.id;
+    const genConfig = await resolveGenerationConfig(claim.tier === "paid" ? 1 : 0);
+    if (claim.tier === "paid" && genConfig.tier === "degraded") {
+      throw new Error("Paid generation is unavailable. Your credit will be restored.");
+    }
 
     const toneMap: Record<string, number> = { degen: 20, professional: 50, educational: 80 };
     const resolvedTone = toneMap[tone] ?? project.tone_setting ?? 50;
@@ -152,31 +144,13 @@ export async function POST(request: Request) {
 
     if (insertError || !contentPiece) {
       console.error("Failed to save content piece:", insertError);
-      return NextResponse.json({ error: "Failed to save content piece" }, { status: 500 });
+      throw new Error("Failed to save content piece");
     }
 
-    const adminClient = createAdminClient();
-    const { free_generations_reset_at: resetTime } = resetFreeUsage(userProfile);
-    const resetHappened = resetTime !== userProfile.free_generations_reset_at;
-    const usingFree = userProfile.credit_balance <= 0;
-
-    if (usingFree) {
-      if (resetHappened) {
-        await adminClient
-          .from("users")
-          .update({ free_generations_used: 1, free_generations_reset_at: resetTime, total_generations: userProfile.total_generations + 1, updated_at: new Date().toISOString() })
-          .eq("id", user.id);
-      } else {
-        await adminClient.rpc("increment_free_usage", { user_id: user.id });
-      }
-    } else {
-      await adminClient.rpc("deduct_credit", { user_id: user.id });
-    }
-
-    // If a paid user got degraded, log it so developer knows
-    if (genConfig.tier === "degraded" && !usingFree) {
-      console.warn(`Paid user ${user.id} served degraded model due to insufficient premium API balance`);
-    }
+    savedOutput = true;
+    const { error: finalizeError } = await adminClient.rpc("finish_generation", { p_reservation: reservation, p_success: true });
+    if (finalizeError) console.error("Generation reservation requires reconciliation", reservation);
+    reservation = null;
 
     return NextResponse.json({
       success: true,
@@ -192,7 +166,13 @@ export async function POST(request: Request) {
       },
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Content generation failed. Please try again.";
+    if (reservation && !savedOutput) {
+      try {
+        const { error } = await createAdminClient().rpc("finish_generation", { p_reservation: reservation, p_success: false });
+        if (error) console.error("Generation reservation requires reconciliation", reservation);
+      } catch { console.error("Generation reservation requires reconciliation", reservation); }
+    }
+    const message = "Content generation failed. Check your balance and try again shortly.";
     console.error("Generation error:", err);
     return NextResponse.json({ error: message }, { status: 500 });
   }

@@ -59,3 +59,7 @@ Built by [The Web3 Wizard](https://github.com/theweb3wizard).
 
 ### Maintenance boundaries
 This is an application/API maintenance gate, not a change to production Supabase grants or its signup settings. Direct Supabase account creation and credit-table write exposure must be reviewed and corrected in isolated staging before relaunch. Existing balances require reconciliation; do not treat them as verified. No live database changes in this release.
+
+## Payment repair candidate (draft; not production)
+
+This branch includes tested settlement and credit reservation changes, but does not enable them by default. `WRITE3_ENABLE_CHECKOUT` and `WRITE3_ENABLE_SETTLEMENT` both default to false, and the public AI workspace maintenance gates remain in force. Do not merge before review of [RELEASE-READINESS.md](RELEASE-READINESS.md) and isolated staging. Run `npm test`; the payment SQL uses a local PostgreSQL engine, no real records.

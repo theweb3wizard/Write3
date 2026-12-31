@@ -1,14 +1,14 @@
 import { isPausedWorkspaceRequest, WORKSPACE_PAUSED } from "@/lib/workspace-maintenance";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { checkoutEnabled, CHECKOUT_PAUSED } from "@/lib/payments/availability";
 
 export async function proxy(request: NextRequest) {
-  if (isPausedWorkspaceRequest(request.nextUrl.pathname, request.method)) return NextResponse.json({error: WORKSPACE_PAUSED}, {status: 503, headers: {"Cache-Control":"no-store"}});
-
-  // This exact maintenance endpoint only returns 503. Restore authenticated
-  // checkout routing when invoice creation is restored.
-  if (request.nextUrl.pathname === "/api/payments/create-invoice") {
-    return NextResponse.next();
+  if (isPausedWorkspaceRequest(request.nextUrl.pathname, request.method)) return NextResponse.json({error:WORKSPACE_PAUSED},{status:503,headers:{"Cache-Control":"no-store"}});
+  // NOWPayments has no user session; this exact callback authenticates itself via HMAC.
+  if (request.nextUrl.pathname === "/api/payments/webhook" || request.nextUrl.pathname === "/api/payments/status") return NextResponse.next();
+  if (request.nextUrl.pathname === "/api/payments/create-invoice" && !checkoutEnabled()) {
+    return NextResponse.json({ error: CHECKOUT_PAUSED }, { status: 503 });
   }
   let supabaseResponse = NextResponse.next({
     request,
@@ -53,6 +53,10 @@ export async function proxy(request: NextRequest) {
     (path.startsWith("/api") && !isPublicApi);
 
   const isAuthRoute = path.startsWith("/auth");
+
+  if (!user && isProtectedRoute && path.startsWith("/api/")) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
   if (!user && isProtectedRoute) {
     const url = request.nextUrl.clone();
