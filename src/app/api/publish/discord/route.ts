@@ -48,6 +48,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Discord webhook not configured. Set it up in Settings." }, { status: 400 });
     }
 
+    let webhook: URL;
+    try { webhook = new URL(account.discord_webhook_url); } catch {
+      return NextResponse.json({ error: "Invalid Discord webhook URL" }, { status: 400 });
+    }
+    if (webhook.protocol !== "https:" || webhook.hostname !== "discord.com" ||
+        webhook.username || webhook.password || webhook.port ||
+        !/^\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+$/.test(webhook.pathname)) {
+      return NextResponse.json({ error: "Use a webhook URL from discord.com" }, { status: 400 });
+    }
     const embed = {
       title: content.title || "New Content",
       description: content.body.slice(0, 2000),
@@ -59,21 +68,24 @@ export async function POST(request: Request) {
     const webhookPayload = {
       content: `**New ${content.platform.charAt(0).toUpperCase() + content.platform.slice(1)} post**`,
       embeds: [embed],
+      allowed_mentions: { parse: [] },
     };
 
-    const webhookResponse = await fetch(account.discord_webhook_url, {
+    const webhookResponse = await fetch(webhook, {
       method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(webhookPayload),
     });
 
     if (!webhookResponse.ok) {
-      const errText = await webhookResponse.text();
-      console.error("Discord webhook failed:", errText);
+      console.error("Discord webhook failed:", webhookResponse.status);
       return NextResponse.json({ error: "Failed to send to Discord. Check your webhook URL." }, { status: 502 });
     }
 
-    await supabase.rpc("publish_content", { content_id });
+    const { error: updateError } = await supabase.rpc("publish_content", { content_id });
+    if (updateError) return NextResponse.json({ error: "Sent to Discord, but the local status could not be updated. Check Discord before retrying." }, { status: 502 });
 
     return NextResponse.json({ success: true });
   } catch (err: unknown) {

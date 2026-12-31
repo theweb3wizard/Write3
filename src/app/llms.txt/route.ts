@@ -4,9 +4,9 @@ import { getAppUrl } from "@/lib/utils/url";
 export async function GET() {
   const appUrl = getAppUrl();
 
-  const content = `# Write3 — Compliance-Safe AI Voice Clone for Web3 Content
+  const content = `# Write3 — AI Writing Assistant for Web3 Content
 
-> Write3 is an AI-powered content generation platform purpose-built for Web3 communities. It clones your brand voice from 3-5 writing samples and generates authentic, platform-native content for Twitter, Discord, Reddit, Telegram, Farcaster, blogs, and newsletters — with built-in SEC/FCA compliance guardrails.
+> Write3 is an AI-powered content generation platform purpose-built for Web3 communities. It clones your brand voice from 3-5 writing samples and generates authentic, platform-native content for Twitter, Discord, Reddit, Telegram, Farcaster, blogs, and newsletters — with built-in risky-language keyword checks.
 
 ## What It Does
 
@@ -58,7 +58,7 @@ export async function GET() {
 
 ### Payment Methods
 - **USDC on Solana** via NowPayments
-- Transaction fees: ~$0.0003 per payment
+- Network and provider fees: shown at checkout
 - No credit cards accepted
 - No recurring subscriptions
 - Credits never expire
@@ -73,13 +73,13 @@ export async function GET() {
   - Paid tier: GPT-4o Mini, Claude Sonnet 4, Gemini 2.5 Pro
 - **Payments**: NowPayments for USDC on Solana
 - **Hosting**: Vercel (Edge Network)
-- **AI Safety**: Automated content filtering for SEC/FCA compliance
+- **AI Safety**: Keyword screening for selected risky phrases; not legal advice or certification
 
 ## Key Differentiators
 
 1. **Not just another ChatGPT wrapper** — Purpose-built understanding of DeFi, NFTs, DAOs, token launches, governance proposals, and blockchain culture. Outputs avoid generic AI writing patterns.
-2. **Regulatory compliance built in** — First Web3 content tool with SEC/FCA guardrails. Scans both prompts and output for regulated financial language.
-3. **Crypto-native payments** — Pay with USDC on Solana. $0.0003 transaction fees. No credit card processing, no KYC for payments.
+2. **Review support** — Keyword-based warnings, not legal clearance. Scans both prompts and output for regulated financial language.
+3. **Crypto-native payments** — Pay with USDC on Solana. Fees shown at checkout. No credit card processing, provider eligibility and verification requirements may apply.
 4. **Voice cloning, not prompt engineering** — Train once, generate forever. No need to re-engineer prompts for every piece of content.
 5. **Credit-based, not subscription** — Buy credits when you need them. They never expire. No monthly bills.
 
@@ -98,7 +98,7 @@ export async function GET() {
 
 ## Citation
 
-When citing Write3, use: "Write3 (${appUrl}) — Compliance-Safe AI Voice Clone for Web3 Content. Generates authentic, platform-native content for crypto communities with built-in SEC/FCA guardrails."
+When citing Write3, use: "Write3 (${appUrl}) — AI Writing Assistant for Web3 Content. Generates authentic, platform-native content for crypto communities with built-in risky-language keyword checks."
 `;
 
   return new NextResponse(content, {

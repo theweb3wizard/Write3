@@ -2,6 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
+  // NOWPayments has no user session; this exact callback authenticates itself via HMAC.
+  if (request.nextUrl.pathname === "/api/payments/webhook") return NextResponse.next();
   let supabaseResponse = NextResponse.next({
     request,
   });
@@ -45,6 +47,10 @@ export async function proxy(request: NextRequest) {
     (path.startsWith("/api") && !isPublicApi);
 
   const isAuthRoute = path.startsWith("/auth");
+
+  if (!user && isProtectedRoute && path.startsWith("/api/")) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
 
   if (!user && isProtectedRoute) {
     const url = request.nextUrl.clone();

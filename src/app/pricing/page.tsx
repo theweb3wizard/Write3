@@ -48,7 +48,7 @@ const packs = [
     features: [
       "500 content generations",
       "Everything in Starter, plus:",
-      "Priority AI routing",
+      "Paid AI model routing",
       "Best value — 7¢ per generation",
     ],
     cta: "Buy 500 Credits",
@@ -58,7 +58,7 @@ const packs = [
 
 const pricingFaqs = [
   { q: "How does Write3 credit pricing work?", a: "Write3 uses prepaid credits instead of subscriptions. Free tier includes 25 generations per month. Paid packs start at $10 USDC for 100 credits. Each content generation costs 1 credit. Credits never expire." },
-  { q: "Can I pay with a credit card?", a: "No. Write3 accepts USDC on the Solana blockchain only. Transaction fees are ~$0.0003 per payment — significantly less than credit card processing fees." },
+  { q: "Can I pay with a credit card?", a: "No. Write3 accepts USDC on the Solana blockchain only. Network and payment processing fees are shown during checkout." },
   { q: "What happens when I run out of credits?", a: "You keep your account and generated content. Buy another credit pack anytime — credits never expire and roll over." },
   { q: "Is there a discount for buying more credits?", a: "The Creator pack (500 credits for $35) is the best value at $0.07 per generation, compared to $0.10 per generation in the Starter pack." },
 ];
@@ -189,7 +189,7 @@ export default function PricingPage() {
             <Shield className="h-5 w-5 text-success" />
             <div className="text-left">
               <p className="text-sm font-semibold text-white">Pay with USDC on Solana</p>
-              <p className="text-xs text-gray-500">~$0.0003 transaction fee. No credit card required.</p>
+              <p className="text-xs text-gray-500">Payment and network fees shown at checkout. No credit card required.</p>
             </div>
           </div>
         </div>

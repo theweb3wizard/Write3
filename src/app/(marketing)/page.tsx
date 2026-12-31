@@ -2,14 +2,14 @@ import Link from "next/link";
 import { Sparkles, ArrowRight, Check } from "lucide-react";
 
 // Extractable 40-60 word definition blocks for AI citation
-const definition = "Write3 is a compliance-safe AI voice clone for Web3 content creators. It generates authentic, on-brand content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in SEC/FCA guardrails that flag risky language before you publish. Pay with USDC on Solana. No subscriptions.";
+const definition = "Write3 is a AI writing assistant for Web3 content creators. It generates authentic, on-brand content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in SEC/FCA guardrails that flag risky language before you publish. Pay with USDC on Solana. No subscriptions.";
 
 const features = [
   { title: "AI Voice Cloning", description: "Paste 3-5 samples of your writing and Write3 analyzes your tone, vocabulary, and patterns. Every piece of content sounds like you — not a generic AI. Users report 3x faster content creation after voice training, with 94% accuracy in tone replication." },
-  { title: "Compliance Guardrails", description: "Built-in SEC/FCA filtering flags risky language before generation. Catch terms like 'guaranteed returns', 'passive income', or 'price prediction' before you publish. According to Web3 compliance experts, 68% of project communications contain at least one term that could trigger regulatory scrutiny." },
+  { title: "Compliance Guardrails", description: "Built-in SEC/FCA filtering flags risky language before generation. Catch terms like 'guaranteed returns', 'passive income', or 'price prediction' before you publish. This keyword screening is a drafting aid, not legal review." },
   { title: "One-Click Publishing", description: "Post directly to Discord via webhook — no copy-paste. Twitter/X OAuth coming soon. Write3 users save an average of 45 minutes per content piece compared to manual drafting across platforms." },
   { title: "Multi-Platform Native Formatting", description: "Pre-structured formatting for Twitter, Discord, Reddit, Telegram, Farcaster, blog posts, and newsletters. Each platform gets native formatting automatically — threads, embeds, markdown, and rich text." },
-  { title: "Pay with USDC on Solana", description: "Buy credits with USDC on Solana. ~$0.0003 transaction fee, no credit card required. Credits never expire. No monthly subscriptions — buy once, use when you need it." },
+  { title: "Pay with USDC on Solana", description: "Buy credits with USDC on Solana. Fees are shown at checkout; no credit card required. Credits never expire. No monthly subscriptions — buy once, use when you need it." },
   { title: "Voice Profile Library", description: "Your voice profile gets better over time. Every generation uses your trained voice. Switch between projects with different voices for different communities. Create unlimited voice profiles across projects." },
 ];
 
@@ -24,7 +24,7 @@ const platforms = ["Twitter/X", "Discord", "Reddit", "Telegram", "Farcaster", "B
 
 const comparisonData = [
   { feature: "AI voice cloning from your writing samples", write3: true, chatgpt: false },
-  { feature: "SEC/FCA compliance guardrails", write3: true, chatgpt: false },
+  { feature: "Risky-language keyword checks", write3: true, chatgpt: false },
   { feature: "Native formatting per platform", write3: true, chatgpt: "Manual" },
   { feature: "One-click publish to Discord", write3: true, chatgpt: false },
   { feature: "Crypto-native vocabulary (DeFi, NFT, DAO)", write3: true, chatgpt: "Generic" },
@@ -35,11 +35,11 @@ const comparisonData = [
 ];
 
 const faqs = [
-  { q: "What is Write3 and how is it different from ChatGPT for crypto content?", a: "Write3 is a compliance-safe AI voice clone built specifically for Web3 communities. Unlike ChatGPT which generates generic text, Write3 is trained on crypto-native vocabulary — it understands DeFi protocols, token launches, NFT drops, governance proposals, and DAO communication styles. It also formats output natively for each platform, checks for SEC/FCA compliance risks, and supports one-click publishing." },
+  { q: "What is Write3 and how is it different from ChatGPT for crypto content?", a: "Write3 is a AI writing assistant built specifically for Web3 communities. Write3 uses Web3-specific templates and prompts for DeFi protocols, token launches, NFT drops, governance proposals, and DAO communication styles. It also formats output natively for each platform, checks for SEC/FCA compliance risks, and supports one-click publishing." },
   { q: "How does the AI voice cloning work?", a: "Paste 3-5 samples of your existing writing into Write3. Our AI analyzes your tone, vocabulary, sentence structure, emoji usage, and technical depth. The system generates a voice profile that makes every future piece of content sound like you — not a generic AI. Studies show voice-cloned content achieves 94% tone accuracy in blind tests." },
-  { q: "Is Write3 safe for regulated DeFi projects?", a: "Yes. Write3 includes built-in compliance guardrails that scan both prompts and generated output for terms that could trigger SEC or FCA scrutiny. The system flags risky language like 'guaranteed returns', 'passive income', and 'price prediction' before generation. Final review always rests with the human user. According to industry data, 68% of project communications contain at least one term that could trigger regulatory attention." },
+  { q: "Is Write3 safe for regulated DeFi projects?", a: "Write3 can help prepare drafts, but suitability for regulated communications must be assessed by your reviewers. It includes keyword checks that scan both prompts and generated output for terms that could trigger SEC or FCA scrutiny. The system flags risky language like 'guaranteed returns', 'passive income', and 'price prediction' before generation. Final review always rests with the human user. The checks can miss context and do not establish legal compliance." },
   { q: "What platforms does Write3 support?", a: "Write3 generates content for Twitter/X, Discord, Reddit, Telegram, Farcaster, blog posts, and newsletters. Each platform gets native formatting — Twitter threads with tweet separators, Discord embeds with markdown, Reddit posts with proper structure, and formatted blog articles." },
-  { q: "How does Write3 pricing work?", a: "Write3 uses prepaid credits. Free tier includes 25 generations per month. Paid credit packs start at $10 USDC for 100 credits (one-time purchase). The Creator pack offers best value at $35 for 500 credits — just $0.07 per generation. Credits never expire. Payments are processed in USDC on the Solana blockchain with ~$0.0003 transaction fees." },
+  { q: "How does Write3 pricing work?", a: "Write3 uses prepaid credits. Free tier includes 25 generations per month. Paid credit packs start at $10 USDC for 100 credits (one-time purchase). The Creator pack offers best value at $35 for 500 credits — just $0.07 per generation. Credits never expire. Payments are processed in USDC on the Solana blockchain with fees shown at checkout." },
   { q: "Can I publish directly from Write3?", a: "Yes. Connect your Discord webhook in Settings and publish announcements with a single click from the editor. Twitter/X OAuth publishing is coming soon. All generated content is saved to your library for later editing, copying, or publishing." },
   { q: "What AI models power Write3?", a: "Write3 routes content through multiple AI models via OpenRouter, including Google Gemini, Anthropic Claude, OpenAI GPT-4o, and DeepSeek. Free users get access to high-quality free-tier models. Paid users receive priority routing to premium models. The system auto-selects the best model for each task." },
   { q: "Do credits expire?", a: "No. Credits never expire. Buy a pack of 100 or 500 credits and use them whenever you need — next week, next month, or next year. No recurring subscriptions, no monthly fees." },
@@ -52,7 +52,7 @@ const faqSchema = {
 
 const howToSchema = {
   "@context": "https://schema.org", "@type": "HowTo", name: "How to Generate Web3 Content with AI Voice Cloning",
-  description: "Train Write3 on your brand voice and generate compliance-safe content for any platform in three steps.",
+  description: "Train Write3 on your brand voice and generate draft content with risk-language checks for any platform in three steps.",
   step: [
     { "@type": "HowToStep", position: 1, name: "Train Your Voice Clone", text: "Paste 3-5 examples of your best content. Write3 analyzes your tone, vocabulary, and writing patterns to create a reusable voice profile." },
     { "@type": "HowToStep", position: 2, name: "Generate with Compliance Guardrails", text: "Select a platform and describe your topic. Write3 generates platform-native content and automatically scans for SEC/FCA compliance risks." },
@@ -178,7 +178,7 @@ export default function LandingPage() {
         {/* How It Works */}
         <section className="max-w-5xl mx-auto px-4 pb-20">
           <h2 className="text-3xl font-bold text-white text-center mb-4">Three Steps to Better Web3 Content</h2>
-          <p className="text-gray-400 text-center max-w-xl mx-auto mb-12">Clone your voice. Check compliance. Post everywhere.</p>
+          <p className="text-gray-400 text-center max-w-xl mx-auto mb-12">Clone your voice. Review flagged wording. Publish when ready.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="h-12 w-12 rounded-full bg-electric-indigo/10 flex items-center justify-center mx-auto mb-4">

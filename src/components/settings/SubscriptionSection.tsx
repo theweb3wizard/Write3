@@ -12,7 +12,7 @@ export default function SubscriptionSection() {
       <div className="flex items-start justify-between">
         <div>
           <h3 className="text-lg font-semibold text-white">Credits & Usage</h3>
-          <p className="text-sm text-gray-400">Manage your credits and view usage.</p>
+          <p className="text-sm text-gray-400">Manage your credits and view usage. After paying, return here and refresh. Credits appear only once the payment is confirmed; keep your invoice reference if you need help.</p>
         </div>
         <Zap className="h-6 w-6 text-electric-indigo" />
       </div>

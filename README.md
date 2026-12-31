@@ -1,6 +1,6 @@
-# Write3 — Compliance-Safe AI Voice Clone for Web3
+# Write3 — AI Writing Assistant for Web3
 
-**Outcome you buy:** Ship 5 on-brand posts/week — without generic AI voice, without SEC missteps. Paste 3-5 writing samples, generate Twitter threads, Discord announces, Reddit posts and blogs that sound like you. One library, one click to Discord. Credits never expire. Pay with USDC on Solana.
+**Outcome you buy:** Ship 5 on-brand posts/week — without generic AI voice, with keyword warnings for human review. Paste 3-5 writing samples, generate Twitter threads, Discord announces, Reddit posts and blogs that sound like you. One library, one click to Discord. Credits never expire. Pay with USDC on Solana.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![Supabase](https://img.shields.io/badge/Supabase-Postgres-3FCF8E) ![OpenRouter](https://img.shields.io/badge/AI-OpenRouter-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 

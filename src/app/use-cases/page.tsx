@@ -5,7 +5,7 @@ import { ArrowRight, MessageCircle, BookOpen, Shield, Users, Megaphone, FileCode
 
 export const metadata: Metadata = {
   title: "Use Cases",
-  description: "Discover how Web3 teams use Write3's compliance-safe AI voice clone for technical documentation, community updates, governance proposals, and educational content. Built for DeFi, DAOs, NFT projects, and crypto protocols.",
+  description: "Discover how Web3 teams use Write3's AI writing assistant for technical documentation, community updates, governance proposals, and educational content. Built for DeFi, DAOs, NFT projects, and crypto protocols.",
 };
 
 const useCases = [
@@ -16,7 +16,7 @@ const useCases = [
     highlights: [
       "Draft multi-platform announcements from a single input",
       "Maintain consistent brand voice across Discord, Twitter, and Telegram",
-      "Built-in SEC/FCA guardrails catch regulated language before it publishes",
+      "Built-in risky-language keyword checks catch regulated language before it publishes",
     ],
   },
   {
@@ -56,7 +56,7 @@ const useCases = [
     highlights: [
       "Automatic scanning of output for regulated financial language",
       "Pre-generation warnings, not post-publication surprises",
-      "Audit trail of compliance checks for internal review",
+      "Warnings for internal review",
     ],
   },
   {
@@ -97,7 +97,7 @@ export default function UseCasesPage() {
             Web3 Content, <span className="text-gradient">Compliance-Safe</span>
           </h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Write3 is a compliance-safe AI voice clone for Web3 content creators. Generate authentic, platform-native content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in SEC/FCA guardrails. Every output requires human review before publication.
+            Write3 is a AI writing assistant for Web3 content creators. Generate authentic, platform-native content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in risky-language keyword checks. Every output requires human review before publication.
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export default function UseCasesPage() {
           <div className="rounded-2xl border border-card-border bg-card p-10 max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold text-white mb-3">Voice Clone + Compliance Guardrails</h2>
             <p className="text-gray-400 mb-6">
-              Train Write3 on 3-5 writing samples and every generation matches your brand voice — automatically checked for SEC/FCA compliance risks. No generic AI copy. No regulatory surprises.
+              Train Write3 on 3-5 writing samples and every generation matches your brand voice — screened for selected risky phrases. Always verify facts and review before publishing.
             </p>
             <Link
               href="/auth/login"

@@ -6,18 +6,18 @@ import { Shield, Sparkles, Building2, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Write3 is a compliance-safe AI voice clone for Web3 content creators. Our platform generates authentic, on-brand content for crypto communities with built-in SEC/FCA guardrails. No generic AI writing.",
+  description: "Write3 is a AI writing assistant for Web3 content creators. Our platform generates authentic, on-brand content for crypto communities with built-in risky-language keyword checks. No generic AI writing.",
 };
 
 export default function AboutPage() {
   const aboutSchema = {
     "@context": "https://schema.org", "@type": "AboutPage",
     name: "About Write3",
-    description: "Write3 is an AI-powered content productivity platform for Web3 communities, DAOs, and crypto projects. Built-in SEC/FCA guardrails, voice cloning, and multi-platform publishing.",
+    description: "Write3 is an AI-powered content productivity platform for Web3 communities, DAOs, and crypto projects. Built-in risky-language keyword checks, voice cloning, and multi-platform publishing.",
     mainEntity: {
       "@type": "Organization",
       name: "Write3",
-      description: "Compliance-safe AI voice clone for Web3 content with built-in SEC/FCA compliance guardrails.",
+      description: "Compliance-safe AI voice clone for Web3 content with built-in risky-language keyword checks.",
     },
   };
   return (
@@ -52,7 +52,7 @@ export default function AboutPage() {
               Our platform includes a proprietary AI voice cloning system that analyzes 3-5 writing samples to extract tone, vocabulary, sentence structure, emoji usage, and technical depth. This creates a reusable voice profile that makes every generation sound like the original author — not generic AI.
             </p>
             <p>
-              Write3's compliance guardrails scan both prompts and generated output for terms that could trigger SEC or FCA scrutiny, including regulated financial language — a feature unique to Write3 among Web3 content tools.
+              Write3's compliance guardrails scan both prompts and generated output for terms that could trigger SEC or FCA scrutiny, including regulated financial language — a drafting aid, not a legal or regulatory assessment.
             </p>
           </section>
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Shield className="h-4 w-4 text-success flex-shrink-0 mt-0.5" />
-                <span><strong className="text-white">USDC on Solana:</strong> Pay with USDC on Solana via NowPayments. No credit card required. ~$0.0003 transaction fee. No recurring subscriptions — credits never expire.</span>
+                <span><strong className="text-white">USDC on Solana:</strong> Pay with USDC on Solana via NowPayments. No credit card required. fees shown at checkout. No recurring subscriptions — credits never expire.</span>
               </li>
               <li className="flex items-start gap-3">
                 <Sparkles className="h-4 w-4 text-neon-cyan flex-shrink-0 mt-0.5" />

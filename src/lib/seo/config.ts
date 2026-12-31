@@ -69,7 +69,7 @@ export function howToSchema(steps: { name: string; text: string }[]) {
     "@context": "https://schema.org",
     "@type": "HowTo",
     name: "How to Generate Web3 Content with AI Voice Cloning",
-    description: "Train Write3 on your brand voice and generate compliance-safe content for any platform in three steps.",
+    description: "Train Write3 on your brand voice and generate draft content with keyword warnings for any platform in three steps.",
     step: steps.map((s, i) => ({
       "@type": "HowToStep",
       position: i + 1,
@@ -81,14 +81,14 @@ export function howToSchema(steps: { name: string; text: string }[]) {
 
 export const defaultMetadata = {
   description:
-    "Write3 clones your brand voice and generates compliance-safe Web3 content for Twitter, Discord, and Reddit. Pay with USDC on Solana. Built-in SEC/FCA guardrails. No generic AI copy.",
+    "Write3 clones your brand voice and generates Web3 drafts for Twitter, Discord, and Reddit. Pay with USDC on Solana. Risk-language keyword checks. No generic AI copy.",
   keywords: [
     "Web3 content generator",
     "AI writing tool for crypto",
     "crypto content creation platform",
     "AI voice clone for Web3",
-    "compliance-safe AI writing",
-    "SEC compliant crypto content",
+    "AI writing with keyword warnings",
+    "crypto content review",
     "crypto Twitter thread generator",
     "Discord announcement generator",
     "Reddit post generator for crypto",
@@ -99,11 +99,11 @@ export const defaultMetadata = {
     "Solana content generator",
     "blockchain content creation",
     "crypto community management tool",
-    "AI content with SEC guardrails",
+    "AI drafts for human review",
     "Web3 marketing automation",
     "token launch announcement tool",
     "crypto newsletter generator",
   ],
 };
 
-export const siteTitle = "Write3 | Compliance-Safe AI Voice Clone for Web3 Content";
+export const siteTitle = "Write3 | AI Writing Assistant for Web3 Content";

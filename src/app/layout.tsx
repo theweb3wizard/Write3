@@ -36,19 +36,19 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   openGraph: {
     title: siteTitle,
-    description: "Clone your brand voice with AI. Generate compliance-safe Web3 content for Twitter, Discord, Reddit. Built-in SEC/FCA guardrails. Pay with USDC. No generic AI copy.",
+    description: "Clone your brand voice with AI. Generate Web3 drafts for Twitter, Discord, Reddit. Built-in risky-language keyword checks. Pay with USDC. No generic AI copy.",
     url: appUrl,
     siteName: "Write3",
     locale: "en_US",
     type: "website",
     images: [
-      { url: "/og-image.png", width: 1200, height: 630, alt: "Write3 — Compliance-safe AI voice clone for Web3 content" },
+      { url: "/og-image.png", width: 1200, height: 630, alt: "Write3 — AI writing assistant for Web3 content" },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: "AI voice clone for Web3. Write once, publish everywhere. SEC/FCA compliant. USDC on Solana.",
+    description: "AI voice clone for Web3. Write once, publish everywhere. Keyword warnings; review required. USDC on Solana.",
     images: ["/og-image.png"],
   },
 };
