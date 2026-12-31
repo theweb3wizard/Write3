@@ -5,24 +5,24 @@ import { ArrowRight, MessageCircle, BookOpen, Shield, Users, Megaphone, FileCode
 
 export const metadata: Metadata = {
   title: "Use Cases",
-  description: "Discover how Web3 teams use Write3's compliance-safe AI voice clone for technical documentation, community updates, governance proposals, and educational content. Built for DeFi, DAOs, NFT projects, and crypto protocols.",
+  description: "Explore possible Web3 team workflows with Write3's AI writing assistant for technical documentation, community updates, governance proposals, and educational content. Built for DeFi, DAOs, NFT projects, and crypto protocols.",
 };
 
 const useCases = [
   {
     icon: Megaphone,
     title: "Community Updates & Announcements",
-    description: "Draft weekly development reports, milestone announcements, and ecosystem news that sound like your community's voice — not generic corporate copy. Write3 formats natively for Discord announcements, Twitter threads, and Reddit posts, with compliance guardrails that flag risky language before publishing.",
+    description: "Draft weekly reports, milestone announcements and ecosystem news using supplied facts and a saved voice profile. Choose Discord, Twitter or Reddit as the draft format, then review the result.",
     highlights: [
       "Draft multi-platform announcements from a single input",
       "Maintain consistent brand voice across Discord, Twitter, and Telegram",
-      "Built-in SEC/FCA guardrails catch regulated language before it publishes",
+      "Review selected risk-language keyword warnings",
     ],
   },
   {
     icon: FileCode,
     title: "Technical Documentation & Release Notes",
-    description: "Generate clear protocol documentation, integration guides, and release notes with consistent technical terminology. Write3's voice cloning ensures your docs read like your team wrote them — because your team trained the voice profile on actual examples.",
+    description: "Generate clear protocol documentation, integration guides, and release notes with consistent technical terminology. Use a saved style profile and supplied technical specifications; verify every detail before publishing.",
     highlights: [
       "Create developer tutorials and integration guides from technical specs",
       "Generate consistent changelogs and release announcements",
@@ -32,7 +32,7 @@ const useCases = [
   {
     icon: BookOpen,
     title: "Educational Content & Tutorials",
-    description: "Create beginner-friendly guides that onboard new users to your protocol or platform. Write3 breaks down complex Web3 concepts into accessible, well-structured educational content — reviewed and approved by human experts before publication.",
+    description: "Create beginner-friendly guides that onboard new users to your protocol or platform. Write3 breaks down complex Web3 concepts into accessible, well-structured educational content — review with appropriate human experts before publication.",
     highlights: [
       "Draft explainers for DeFi protocols, NFT mechanics, and DAO governance",
       "Create structured educational series across blog, Twitter, and newsletter",
@@ -51,21 +51,21 @@ const useCases = [
   },
   {
     icon: Shield,
-    title: "Compliance-Critical Content",
-    description: "For projects operating in regulated environments, Write3's compliance guardrails automatically scan prompts and generated output for terms that could trigger SEC or FCA scrutiny — including 'guaranteed returns', 'passive income', 'financial advice', and 'price prediction'. Warnings appear before generation, not after publication.",
+    title: "Reviewing Financial Language",
+    description: "For financial and regulated topics, the editor flags selected words and phrases in generated text, such as 'guaranteed returns' or 'price prediction'. It cannot identify all risks or establish legal compliance. Have qualified reviewers approve the content.",
     highlights: [
-      "Automatic scanning of output for regulated financial language",
-      "Pre-generation warnings, not post-publication surprises",
-      "Audit trail of compliance checks for internal review",
+      "Selected keyword review of generated text",
+      "Verify all claims before publishing",
+      "Warnings for internal review",
     ],
   },
   {
     icon: MessageCircle,
     title: "Multi-Platform Content Operations",
-    description: "Web3 projects managing presence across Discord, Twitter, Reddit, Telegram, and Farcaster use Write3 to maintain consistent messaging everywhere. A single topic generates platform-native formatting for each channel — Twitter threads with tweet breaks, Discord embeds, Reddit posts with proper structure.",
+    description: "For teams preparing updates across Discord, Twitter, Reddit, Telegram and Farcaster, choose a draft format for one channel at a time, using the same supplied topic and project context.",
     highlights: [
-      "Generate content for 7+ platforms from one topic input",
-      "Native formatting per platform — no manual reformatting",
+      "Seven selectable draft formats",
+      "Channel-specific prompts; review formatting",
       "Save drafts to library, publish to Discord with one click",
     ],
   },
@@ -91,13 +91,13 @@ export default function UseCasesPage() {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-electric-indigo/10 border border-electric-indigo/20 text-sm text-electric-indigo mb-6">
             <Shield className="h-4 w-4" />
-            Compliance-Safe AI for Web3 Teams
+            AI Drafting for Web3 Teams
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Web3 Content, <span className="text-gradient">Compliance-Safe</span>
+            Web3 Content, <span className="text-gradient">Ready for Review</span>
           </h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Write3 is a compliance-safe AI voice clone for Web3 content creators. Generate authentic, platform-native content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in SEC/FCA guardrails. Every output requires human review before publication.
+            Write3 is an AI writing assistant for Web3 content creators. Prepare channel-specific drafts for Twitter, Discord, Reddit, Telegram, and blogs — with built-in risky-language keyword checks. Every output requires human review before publication.
           </p>
         </div>
 
@@ -126,9 +126,9 @@ export default function UseCasesPage() {
 
         <div className="mt-16 text-center">
           <div className="rounded-2xl border border-card-border bg-card p-10 max-w-3xl mx-auto">
-            <h2 className="text-2xl font-bold text-white mb-3">Voice Clone + Compliance Guardrails</h2>
+            <h2 className="text-2xl font-bold text-white mb-3">Voice Profiles + Editorial Review</h2>
             <p className="text-gray-400 mb-6">
-              Train Write3 on 3-5 writing samples and every generation matches your brand voice — automatically checked for SEC/FCA compliance risks. No generic AI copy. No regulatory surprises.
+              Train Write3 on 3-5 writing samples and every generation matches your brand voice — screened for selected risky phrases. Always verify facts and review before publishing.
             </p>
             <Link
               href="/auth/login"

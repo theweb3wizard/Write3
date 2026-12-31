@@ -6,18 +6,18 @@ import { Shield, Sparkles, Building2, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Write3 is a compliance-safe AI voice clone for Web3 content creators. Our platform generates authentic, on-brand content for crypto communities with built-in SEC/FCA guardrails. No generic AI writing.",
+  description: "Write3 is an AI writing assistant for Web3 content creators. Our platform prepares channel-specific drafts for crypto communities with built-in risky-language keyword checks. ",
 };
 
 export default function AboutPage() {
   const aboutSchema = {
     "@context": "https://schema.org", "@type": "AboutPage",
     name: "About Write3",
-    description: "Write3 is an AI-powered content productivity platform for Web3 communities, DAOs, and crypto projects. Built-in SEC/FCA guardrails, voice cloning, and multi-platform publishing.",
+    description: "Write3 is an AI-powered drafting tool for Web3 communities, DAOs, and crypto projects. Built-in risky-language keyword checks, reusable writing profiles, and Discord webhook publishing and draft copying.",
     mainEntity: {
       "@type": "Organization",
       name: "Write3",
-      description: "Compliance-safe AI voice clone for Web3 content with built-in SEC/FCA compliance guardrails.",
+      description: "AI writing assistant for Web3 content with built-in risky-language keyword checks.",
     },
   };
   return (
@@ -33,26 +33,26 @@ export default function AboutPage() {
 
       <main className="max-w-4xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold text-white mb-2">About Write3</h1>
-        <p className="text-sm text-gray-500 mb-10">Compliance-safe AI voice clone for Web3 content creators</p>
+        <p className="text-sm text-gray-500 mb-10">AI writing assistant for Web3 content creators</p>
 
         <div className="space-y-8 text-sm text-gray-300 leading-relaxed">
           <section>
             <h2 className="text-lg font-semibold text-white mb-3">Our Mission</h2>
             <p>
-              Write3 helps Web3 community managers, DAO contributors, and marketing teams draft authentic, on-brand content faster — with built-in compliance guardrails that reduce regulatory risk. Every piece of content requires human review before publication. AI augments human creativity, it doesn't replace it.
+              Write3 helps Web3 community managers, DAO contributors, and marketing teams draft authentic, on-brand content faster — with built-in keyword warnings for editorial review. Users should review every piece of content before publication. AI augments human creativity, it doesn't replace it.
             </p>
           </section>
 
           <section>
             <h2 className="text-lg font-semibold text-white mb-3">Our Technology</h2>
             <p className="mb-3">
-              Write3 routes content through a dual-tier AI model system via OpenRouter. Free users get access to high-quality models including Google Gemini Flash and DeepSeek Chat at no cost. Paid users receive priority access to premium models including GPT-4o Mini, Claude Sonnet 4, and Gemini 2.5 Pro. The system automatically selects the best model for each task and silently degrades to free models if the premium API key has insufficient balance — ensuring zero interruptions.
+              Write3 uses configured OpenRouter model providers. Model availability, response times and output quality can vary; AI drafts always require review.
             </p>
             <p className="mb-3">
-              Our platform includes a proprietary AI voice cloning system that analyzes 3-5 writing samples to extract tone, vocabulary, sentence structure, emoji usage, and technical depth. This creates a reusable voice profile that makes every generation sound like the original author — not generic AI.
+              Writing samples you have permission to use can help create reusable voice profiles. The resulting drafts may need editing for tone and factual accuracy.
             </p>
             <p>
-              Write3's compliance guardrails scan both prompts and generated output for terms that could trigger SEC or FCA scrutiny, including regulated financial language — a feature unique to Write3 among Web3 content tools.
+              Write3 checks selected words and phrases in generated output. That is a drafting aid, not a factual verification or legal assessment. Qualified human review may be essential.
             </p>
           </section>
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Shield className="h-4 w-4 text-success flex-shrink-0 mt-0.5" />
-                <span><strong className="text-white">USDC on Solana:</strong> Pay with USDC on Solana via NowPayments. No credit card required. ~$0.0003 transaction fee. No recurring subscriptions — credits never expire.</span>
+                <span><strong className="text-white">USDC on Solana:</strong> New credit purchases are temporarily unavailable while payment processing is verified. Existing credits and free usage remain available.</span>
               </li>
               <li className="flex items-start gap-3">
                 <Sparkles className="h-4 w-4 text-neon-cyan flex-shrink-0 mt-0.5" />
