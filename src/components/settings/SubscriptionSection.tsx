@@ -12,7 +12,7 @@ export default function SubscriptionSection() {
       <div className="flex items-start justify-between">
         <div>
           <h3 className="text-lg font-semibold text-white">Credits & Usage</h3>
-          <p className="text-sm text-gray-400">Manage your credits and view usage.</p>
+          <p className="text-sm text-gray-400">New credit purchases are temporarily unavailable. Manage your existing credits and free usage.</p>
         </div>
         <Zap className="h-6 w-6 text-electric-indigo" />
       </div>
@@ -32,7 +32,7 @@ export default function SubscriptionSection() {
               href="/pricing"
               className="inline-flex items-center gap-2 rounded-lg bg-gradient-premium px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition duration-200 cursor-pointer glow-indigo"
             >
-              Buy Credits
+              Purchase status
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <button

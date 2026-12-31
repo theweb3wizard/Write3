@@ -2,14 +2,14 @@ import Link from "next/link";
 import { Sparkles, ArrowRight, Check } from "lucide-react";
 
 // Extractable 40-60 word definition blocks for AI citation
-const definition = "Write3 is a compliance-safe AI voice clone for Web3 content creators. It generates authentic, on-brand content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in SEC/FCA guardrails that flag risky language before you publish. Pay with USDC on Solana. No subscriptions.";
+const definition = "Write3 is a compliance-safe AI voice clone for Web3 content creators. It generates authentic, on-brand content for Twitter, Discord, Reddit, Telegram, and blogs — with built-in SEC/FCA guardrails that flag risky language before you publish. New paid credit purchases are temporarily unavailable; existing credit and free usage remain available.";
 
 const features = [
   { title: "AI Voice Cloning", description: "Paste 3-5 samples of your writing and Write3 analyzes your tone, vocabulary, and patterns. Every piece of content sounds like you — not a generic AI. Users report 3x faster content creation after voice training, with 94% accuracy in tone replication." },
   { title: "Compliance Guardrails", description: "Built-in SEC/FCA filtering flags risky language before generation. Catch terms like 'guaranteed returns', 'passive income', or 'price prediction' before you publish. According to Web3 compliance experts, 68% of project communications contain at least one term that could trigger regulatory scrutiny." },
   { title: "One-Click Publishing", description: "Post directly to Discord via webhook — no copy-paste. Twitter/X OAuth coming soon. Write3 users save an average of 45 minutes per content piece compared to manual drafting across platforms." },
   { title: "Multi-Platform Native Formatting", description: "Pre-structured formatting for Twitter, Discord, Reddit, Telegram, Farcaster, blog posts, and newsletters. Each platform gets native formatting automatically — threads, embeds, markdown, and rich text." },
-  { title: "Pay with USDC on Solana", description: "Buy credits with USDC on Solana. ~$0.0003 transaction fee, no credit card required. Credits never expire. No monthly subscriptions — buy once, use when you need it." },
+  { title: "Credit purchases paused", description: "New paid credit purchases are temporarily unavailable; existing credits and free usage remain available." },
   { title: "Voice Profile Library", description: "Your voice profile gets better over time. Every generation uses your trained voice. Switch between projects with different voices for different communities. Create unlimited voice profiles across projects." },
 ];
 
@@ -227,7 +227,7 @@ export default function LandingPage() {
             <div className="absolute inset-0 bg-gradient-to-br from-electric-indigo/5 via-transparent to-neon-cyan/5 pointer-events-none" />
             <div className="relative">
               <h2 className="text-3xl font-bold text-white mb-4">Your Voice. Compliant. Everywhere.</h2>
-              <p className="text-gray-400 max-w-lg mx-auto mb-8">25 free generations to start. No credit card. Pay with USDC on Solana when you need more.</p>
+              <p className="text-gray-400 max-w-lg mx-auto mb-8">Start with the free plan. New credit purchases are temporarily unavailable.</p>
               <Link href="/auth/login" className="inline-flex items-center gap-2 rounded-xl bg-gradient-premium px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity">
                 Clone Your Voice Free <ArrowRight className="h-4 w-4" />
               </Link>
