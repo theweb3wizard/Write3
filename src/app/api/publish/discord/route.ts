@@ -1,7 +1,9 @@
+import { WORKSPACE_MAINTENANCE, WORKSPACE_PAUSED } from "@/lib/workspace-maintenance";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
+  if (WORKSPACE_MAINTENANCE) return NextResponse.json({ error: WORKSPACE_PAUSED }, {status:503,headers:{"Cache-Control":"no-store"}});
   try {
     const supabase = await createClient();
     const { data: { user }, error: authError } = await supabase.auth.getUser();

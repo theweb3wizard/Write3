@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { settlementEnabled } from "@/lib/payments/availability";
 import { finishedPayment, verifyIPN } from "@/lib/payments/ipn";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  if (!settlementEnabled()) return NextResponse.json({error:"Settlement temporarily unavailable"},{status:503,headers:{"Cache-Control":"no-store"}});
   try {
     const secret = process.env.NOWPAYMENTS_IPN_SECRET;
     if (!secret) return NextResponse.json({ error: "Payment verification unavailable" }, { status: 503 });

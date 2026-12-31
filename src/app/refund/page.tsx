@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = {alternates: {canonical: "/refund"},
   title: "Refund Policy",
   description: "Write3 refund policy — Read the existing refund policy for USDC credit purchases.",
 };

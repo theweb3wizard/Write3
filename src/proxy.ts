@@ -1,9 +1,15 @@
+import { isPausedWorkspaceRequest, WORKSPACE_PAUSED } from "@/lib/workspace-maintenance";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { checkoutEnabled, CHECKOUT_PAUSED } from "@/lib/payments/availability";
 
 export async function proxy(request: NextRequest) {
+  if (isPausedWorkspaceRequest(request.nextUrl.pathname, request.method)) return NextResponse.json({error:WORKSPACE_PAUSED},{status:503,headers:{"Cache-Control":"no-store"}});
   // NOWPayments has no user session; this exact callback authenticates itself via HMAC.
-  if (request.nextUrl.pathname === "/api/payments/webhook") return NextResponse.next();
+  if (request.nextUrl.pathname === "/api/payments/webhook" || request.nextUrl.pathname === "/api/payments/status") return NextResponse.next();
+  if (request.nextUrl.pathname === "/api/payments/create-invoice" && !checkoutEnabled()) {
+    return NextResponse.json({ error: CHECKOUT_PAUSED }, { status: 503 });
+  }
   let supabaseResponse = NextResponse.next({
     request,
   });

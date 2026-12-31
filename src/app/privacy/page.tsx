@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = {alternates: {canonical: "/privacy"},
   title: "Privacy Policy",
   description: "Write3 privacy policy — how we collect, use, and protect your data. We use Supabase for auth, OpenRouter for AI requests, and NowPayments for USDC on Solana transactions. Read about processing and account data.",
 };
@@ -47,6 +47,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-white mb-3">3. AI Content Processing</h2>
+            <p className="mb-3">The public Release Draft Desk uses local templates. Draft fields are not sent to the AI service or stored by the desk. The rest of the website may use the site analytics and authentication described below.</p>
             <p>Content you generate is processed through OpenRouter, an intermediary API that routes requests to multiple AI model providers including Google (Gemini), Anthropic (Claude), OpenAI (GPT-4o), and DeepSeek. We send your project context, template prompts, and voice profile data to generate content. Provider handling and retention depend on the selected service, account settings and provider terms. Do not include secrets or confidential material in prompts or writing samples. See <Link href="https://openrouter.ai/privacy" className="text-electric-indigo hover:underline">OpenRouter's privacy policy</Link> and each provider's respective policy for details.</p>
           </section>
 

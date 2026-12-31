@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = {alternates: {canonical: "/pricing"},
   title: "Pricing",
   description:
-    "Start for free, no credit card required. Buy prepaid credits with USDC on Solana. Starter ($10 for 100 credits), Creator ($35 for 500 credits). Paid balances are separate from the free quota reset.",
+    "New paid credit purchases are temporarily unavailable. Existing credit records are retained; AI generation is also paused.",
   openGraph: {
-    title: "Write3 Pricing — Pay Once. Create Forever.",
+    title: "Write3 Pricing — Purchases Temporarily Paused.",
     description:
-      "Start free, no credit card required. Buy prepaid credits with USDC on Solana. Paid balances are separate from the free quota reset.",
+      "New credit purchases are temporarily unavailable. Free Release Draft Desk available.",
   },
 };
 

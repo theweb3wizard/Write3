@@ -3,7 +3,7 @@ import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 import { ArrowRight, MessageCircle, BookOpen, Shield, Users, Megaphone, FileCode } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = {alternates: {canonical: "/use-cases"},
   title: "Use Cases",
   description: "Explore possible Web3 team workflows with Write3's AI writing assistant for technical documentation, community updates, governance proposals, and educational content. Built for DeFi, DAOs, NFT projects, and crypto protocols.",
 };
@@ -93,7 +93,7 @@ export default function UseCasesPage() {
             <Shield className="h-4 w-4" />
             AI Drafting for Web3 Teams
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+          <p role="status" className="text-warning text-sm mb-4">AI workspace examples below describe planned functionality. New AI generation, registration and publishing are paused; use the free Release Draft Desk.</p><h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Web3 Content, <span className="text-gradient">Ready for Review</span>
           </h1>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
@@ -131,7 +131,7 @@ export default function UseCasesPage() {
               Train Write3 on 3-5 writing samples and every generation matches your brand voice — screened for selected risky phrases. Always verify facts and review before publishing.
             </p>
             <Link
-              href="/auth/login"
+              href="/preview"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-premium px-6 py-3 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
             >
               Start Creating Free

@@ -4,11 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCreditPrice } from "@/lib/subscription/guards";
 import { z } from "zod";
+import { checkoutEnabled, CHECKOUT_PAUSED } from "@/lib/payments/availability";
 
 const schema = z.object({ credits: z.union([z.literal(100), z.literal(500)]) });
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
+  if (!checkoutEnabled()) return NextResponse.json({ error: CHECKOUT_PAUSED }, { status: 503 });
   try {
     const supabase = await createClient();
     const { data: { user }, error: authError } = await supabase.auth.getUser();

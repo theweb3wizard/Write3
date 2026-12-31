@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   openGraph: {
     title: siteTitle,
-    description: "Prepare Web3 drafts using writing profiles and selected channel prompts. Review keyword warnings, facts and formatting before publishing.",
+    description: "Free browser-local Web3 release drafting for X and Discord. Review claims, sources and limitations before publishing. AI workspace paused.",
     url: appUrl,
     siteName: "Write3",
     locale: "en_US",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: "AI writing assistant for Web3 teams. Draft, review and copy to your channels or publish through a Discord webhook.",
+    description: "Free release drafts for Web3 teams. Supply facts, edit, review and copy. AI workspace paused.",
     images: ["/og-image.png"],
   },
 };

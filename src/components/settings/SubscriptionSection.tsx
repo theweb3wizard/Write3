@@ -12,7 +12,7 @@ export default function SubscriptionSection() {
       <div className="flex items-start justify-between">
         <div>
           <h3 className="text-lg font-semibold text-white">Credits & Usage</h3>
-          <p className="text-sm text-gray-400">Manage your credits and view usage. After paying, return here and refresh. Credits appear only once the payment is confirmed; keep your invoice reference if you need help.</p>
+          <p className="text-sm text-gray-400">New purchases and AI generation are temporarily paused. Existing credit records are retained.</p>
         </div>
         <Zap className="h-6 w-6 text-electric-indigo" />
       </div>
@@ -32,7 +32,7 @@ export default function SubscriptionSection() {
               href="/pricing"
               className="inline-flex items-center gap-2 rounded-lg bg-gradient-premium px-4 py-2.5 text-sm font-semibold text-white hover:opacity-95 transition duration-200 cursor-pointer glow-indigo"
             >
-              Buy Credits
+              Purchase status
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <button
@@ -55,7 +55,7 @@ export default function SubscriptionSection() {
             <span className="font-bold text-white">{creditBalance}</span>
           </div>
           <div className="text-xs text-gray-500">
-            Purchased balances are separate from the free 30-day quota reset.
+            Credits never expire. Free generations reset monthly.
           </div>
         </div>
       </div>
