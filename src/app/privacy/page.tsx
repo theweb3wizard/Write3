@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Logo from "@/components/ui/Logo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = {alternates: {canonical: "/privacy"},
   title: "Privacy Policy",
   description: "Write3 privacy policy — how we collect, use, and protect your data. We use Supabase for auth, OpenRouter for AI requests, and NowPayments for USDC on Solana transactions. Read about processing and account data.",
 };

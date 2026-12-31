@@ -12,7 +12,7 @@ export default function SubscriptionSection() {
       <div className="flex items-start justify-between">
         <div>
           <h3 className="text-lg font-semibold text-white">Credits & Usage</h3>
-          <p className="text-sm text-gray-400">New credit purchases are temporarily unavailable. Manage your existing credits and free usage.</p>
+          <p className="text-sm text-gray-400">New purchases and AI generation are temporarily paused. Existing credit records are retained.</p>
         </div>
         <Zap className="h-6 w-6 text-electric-indigo" />
       </div>

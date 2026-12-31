@@ -9,15 +9,15 @@ const packs = [
     name: "Free",
     price: "$0",
     period: "/month",
-    description: "Try drafting without buying credits.",
+    description: "The public Release Draft Desk is free. AI workspace is paused.",
     credits: 25,
     tier: "free",
     features: [
-      "25 content generations per 30-day period",
+      "AI workspace planned quota (paused)",
       "Seven selectable draft formats",
       "Writing profiles and templates",
     ],
-    cta: "Get Started",
+    cta: "Open free Draft Desk",
     popular: false,
   },
   {
@@ -55,8 +55,8 @@ const packs = [
 ];
 
 const pricingFaqs = [
-  { q: "How does Write3 credit pricing work?", a: "Write3 uses prepaid credits instead of subscriptions. Free tier includes 25 generations per month. Planned packs are $10 for 100 credits and $35 for 500 before fees. Purchases are currently paused." },
-  { q: "Can I pay with a credit card?", a: "New credit purchases are temporarily unavailable. Existing credits and free usage remain available." },
+  { q: "How does Write3 credit pricing work?", a: "Write3 uses prepaid credits instead of subscriptions. AI workspace free quota is temporarily paused. Planned packs are $10 for 100 credits and $35 for 500 before fees. Purchases are currently paused." },
+  { q: "Can I pay with a credit card?", a: "New credit purchases are temporarily unavailable. Existing credit records are retained; AI generation is paused." },
   { q: "What happens when I run out of credits?", a: "You keep your account and generated content. New credit purchases are temporarily unavailable." },
   { q: "Is there a discount for buying more credits?", a: "The Creator pack (500 credits for $35) is the best value at $0.07 per generation, compared to $0.10 per generation in the Starter pack." },
 ];
@@ -75,7 +75,7 @@ export default function PricingPage() {
   const router = useRouter();
 
   const handleFree = () => {
-    router.push("/auth/login");
+    router.push("/preview");
   };
 
   return (
@@ -88,7 +88,7 @@ export default function PricingPage() {
             <span className="text-gradient">Temporarily Paused.</span>
           </h1>
           <p className="text-gray-400 max-w-xl mx-auto">
-            New credit purchases are temporarily unavailable while we verify payment processing. Existing credits and free usage remain available.
+            New credit purchases are temporarily unavailable while we verify payment processing. Existing credit records are retained; AI generation is paused.
           </p>
         </div>
 

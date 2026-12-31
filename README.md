@@ -1,10 +1,10 @@
 # Write3 — AI Writing Assistant for Web3
 
-Write3 is a beta drafting workspace for Web3 community managers, DAO contributors, and small marketing teams. Turn supplied project facts into a draft in a selected format, using optional reusable writing voice profiles. Review the output, save it to your library, and copy it to another platform or publish to a connected Discord webhook.
+Write3’s public Release Draft Desk is available without login. The separate AI workspace is in maintenance. It is designed as a beta drafting workspace for Web3 community managers, DAO contributors, and small marketing teams. Turn supplied project facts into a draft in a selected format, using optional reusable writing voice profiles. Review the output, save it to your library, and copy it to another platform or publish to a connected Discord webhook.
 
 **What it is not:** a verified content compliance checker, a research engine, or a guarantee of accurate facts, tone, speed, savings or engagement. Review generated text, links, metrics and claims before publication.
 
-## Core workflow
+## Planned AI workspace workflow (currently paused)
 
 1. Create an account and project with its relevant context.
 2. Add writing samples you have permission to use and save a voice profile.
@@ -27,7 +27,7 @@ Seven selectable formats: Twitter/X, Discord, Reddit, Telegram, Farcaster, blog 
 
 Next.js 16, React 19, TypeScript, Supabase Auth/PostgreSQL, OpenRouter-configured models, Tailwind, and Vercel deployment configuration. Model access, latency and quality depend on configured services. In-memory request limits do not establish distributed spend controls.
 
-## Pricing configuration
+## Planned pricing configuration (checkout and AI generation paused)
 
 - Free: up to 25 generations per 30-day period.
 - Starter: $10 for 100 paid generation credits, before fees.
@@ -55,4 +55,7 @@ Built by [The Web3 Wizard](https://github.com/theweb3wizard).
 
 ## Public Release Draft Desk
 
-`/preview` is a free, accountless, browser-local structured release draft editor: project update, observed evidence, limitation and public HTTPS source. The example comes from [Bursar Recovery](https://github.com/theweb3wizard/Bursar/blob/main/recovery/CASE.md). It is not AI-generated and does not transmit draft content. Run `node --test tests/release-draft.test.mjs` for deterministic template tests. **New paid credit purchases are paused.** The payment-integrity candidate is separate and needs isolated staging verification before integration or any schema changes.
+`/preview` is a free, accountless, browser-local structured release draft editor: project update, observed evidence, limitation and public HTTPS source. The example comes from [Bursar Recovery](https://github.com/theweb3wizard/Bursar/blob/main/recovery/CASE.md). It is not AI-generated and does not transmit draft content. Run `node --test tests/release-draft.test.mjs` for deterministic template tests. **New paid credit purchases, registration, AI generation, voice training and external publishing are paused. Existing accounts can sign in to access saved content and account controls.** The payment-integrity candidate is separate and needs isolated staging verification before integration or any schema changes.
+
+### Maintenance boundaries
+This is an application/API maintenance gate, not a change to production Supabase grants or its signup settings. Direct Supabase account creation and credit-table write exposure must be reviewed and corrected in isolated staging before relaunch. Existing balances require reconciliation; do not treat them as verified. No live database changes in this release.
