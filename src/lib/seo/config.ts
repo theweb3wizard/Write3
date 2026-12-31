@@ -9,7 +9,7 @@ export const organizationSchema = {
   url: appUrl,
   logo: `${appUrl}/icon.svg`,
   description:
-    "Compliance-safe AI writing tool for Web3 communities. Generate authentic content for Twitter, Discord, Reddit, and Telegram with built-in SEC/FCA guardrails.",
+    "AI writing assistant for Web3 communities with reusable voice profiles, channel-specific drafts and keyword warnings for human review.",
   sameAs: [
     "https://github.com/theweb3wizard/Write3",
   ],
@@ -22,20 +22,20 @@ export const softwareAppSchema = {
   operatingSystem: "Web",
   applicationCategory: "WebApplication",
   description:
-    "Compliance-safe AI voice clone for Web3 content generation. Auto-format for Twitter, Discord, Reddit. SEC/FCA guardrails. Pay with USDC.",
+    "Generate Web3 drafts using reusable voice profiles and channel prompts; check selected risk-language keywords and review before publishing.",
   offers: [
-    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free — 25 generations/month" },
+    { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free — 25 generations per 30-day period" },
     { "@type": "Offer", price: "10", priceCurrency: "USD", description: "Starter — 100 credits, one-time" },
     { "@type": "Offer", price: "35", priceCurrency: "USD", description: "Creator — 500 credits, 7¢/gen" },
   ],
   featureList: [
-    "AI voice cloning from 3-5 writing samples",
-    "Compliance guardrails — SEC/FCA term filtering",
-    "Multi-platform native formatting (Twitter, Discord, Reddit, Telegram, Blog, Newsletter)",
+    "Reusable writing voice profile from samples",
+    "Selected risk-language keyword warnings; not legal clearance",
+    "Channel-specific drafting prompts (Twitter, Discord, Reddit, Telegram, Blog, Newsletter)",
     "One-click publish to Discord via webhook",
     "USDC on Solana payments — no credit card needed",
-    "Credit-based pricing — never expires",
-    "Voice profile library — one profile per project",
+    "One-time prepaid credit packs",
+    "Voice profile library across projects",
   ],
 };
 
@@ -81,7 +81,7 @@ export function howToSchema(steps: { name: string; text: string }[]) {
 
 export const defaultMetadata = {
   description:
-    "Write3 clones your brand voice and generates Web3 drafts for Twitter, Discord, and Reddit. Pay with USDC on Solana. Risk-language keyword checks. No generic AI copy.",
+    "Write3 clones your brand voice and generates Web3 drafts for Twitter, Discord, and Reddit. Pay with USDC on Solana. Risk-language keyword checks. Human review required.",
   keywords: [
     "Web3 content generator",
     "AI writing tool for crypto",

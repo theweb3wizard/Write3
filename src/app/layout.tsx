@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   openGraph: {
     title: siteTitle,
-    description: "Clone your brand voice with AI. Generate Web3 drafts for Twitter, Discord, Reddit. Built-in risky-language keyword checks. Pay with USDC. No generic AI copy.",
+    description: "Prepare Web3 drafts using writing profiles and selected channel prompts. Review keyword warnings, facts and formatting before publishing.",
     url: appUrl,
     siteName: "Write3",
     locale: "en_US",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: "AI voice clone for Web3. Write once, publish everywhere. Keyword warnings; review required. USDC on Solana.",
+    description: "AI writing assistant for Web3 teams. Draft, review and copy to your channels or publish through a Discord webhook.",
     images: ["/og-image.png"],
   },
 };

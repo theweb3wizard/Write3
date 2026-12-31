@@ -20,7 +20,7 @@ export default function LoginPage() {
             <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-warning/10 text-warning border border-warning/20">Beta</span>
           </h1>
           <p className="text-sm text-gray-400 max-w-xs">
-            Generate contextually aware, high-impact Web3 content in seconds.
+            Prepare Web3 drafts from your project context, voice profile and channel prompts.
           </p>
         </div>
 

@@ -5,7 +5,7 @@ import Logo from "@/components/ui/Logo";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Write3 privacy policy — how we collect, use, and protect your data. We use Supabase for auth, Google Gemini for AI generation, and NowPayments for USDC on Solana transactions. No data sold to third parties.",
+  description: "Write3 privacy policy — how we collect, use, and protect your data. We use Supabase for auth, OpenRouter for AI requests, and NowPayments for USDC on Solana transactions. Read about processing and account data.",
 };
 
 export default function PrivacyPage() {
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-semibold text-white mb-3">2. How We Use Your Information</h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>Generate AI-powered content based on your project settings and voice profiles</li>
-              <li>Manage your subscription and access to features</li>
+              <li>Manage generation credits and access to features</li>
               <li>Improve our services through aggregated usage analytics</li>
               <li>Send transactional emails (account confirmation, password reset, billing notices)</li>
               <li>Provide customer support and respond to inquiries</li>
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-white mb-3">3. AI Content Processing</h2>
-            <p>Content you generate is processed through OpenRouter, an intermediary API that routes requests to multiple AI model providers including Google (Gemini), Anthropic (Claude), OpenAI (GPT-4o), and DeepSeek. We send your project context, template prompts, and voice profile data to generate content. These providers do not use your data to train their models. See <Link href="https://openrouter.ai/privacy" className="text-electric-indigo hover:underline">OpenRouter's privacy policy</Link> and each provider's respective policy for details.</p>
+            <p>Content you generate is processed through OpenRouter, an intermediary API that routes requests to multiple AI model providers including Google (Gemini), Anthropic (Claude), OpenAI (GPT-4o), and DeepSeek. We send your project context, template prompts, and voice profile data to generate content. Provider handling and retention depend on the selected service, account settings and provider terms. Do not include secrets or confidential material in prompts or writing samples. See <Link href="https://openrouter.ai/privacy" className="text-electric-indigo hover:underline">OpenRouter's privacy policy</Link> and each provider's respective policy for details.</p>
           </section>
 
           <section>
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-white mb-3">7. Security</h2>
-            <p>We implement industry-standard security measures including TLS 1.3 encryption for all data in transit, Row Level Security in our database to ensure data isolation between users, and environment-based secrets management. No sensitive credentials are ever exposed to client-side code.</p>
+            <p>The code uses Supabase row-level security policies and server-side configuration for privileged keys. These controls are not a guarantee against unauthorized access.</p>
           </section>
 
           <section>

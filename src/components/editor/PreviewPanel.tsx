@@ -200,7 +200,7 @@ export default function PreviewPanel({
           <div className="flex items-start gap-2">
             <AlertTriangle className="h-4 w-4 text-warning flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-xs font-medium text-warning mb-1">Compliance Warnings</p>
+              <p className="text-xs font-medium text-warning mb-1">Risk-language keyword warnings (not legal review)</p>
               <ul className="text-xs text-gray-400 space-y-0.5">
                 {complianceWarnings.warnings.map((w, i) => (
                   <li key={i}>- &quot;{w}&quot; detected in content</li>

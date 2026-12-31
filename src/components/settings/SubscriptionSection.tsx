@@ -55,7 +55,7 @@ export default function SubscriptionSection() {
             <span className="font-bold text-white">{creditBalance}</span>
           </div>
           <div className="text-xs text-gray-500">
-            Credits never expire. Free generations reset monthly.
+            Purchased balances are separate from the free 30-day quota reset.
           </div>
         </div>
       </div>

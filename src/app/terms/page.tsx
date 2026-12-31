@@ -51,7 +51,7 @@ export default function TermsPage() {
             <ul className="list-disc pl-5 space-y-2">
               <li><strong className="text-white">Free Tier:</strong> Limited to 25 content generations per month.</li>
               <li><strong className="text-white">Credit Packs:</strong> Purchase credits in packs of 100 ($10 USDC), 500 ($35 USDC). Credits never expire.</li>
-              <li>Payments are processed by NowPayments via USDC on the Solana blockchain. Credit is added immediately upon payment confirmation.</li>
+              <li>Payments are processed by NowPayments via USDC on the Solana blockchain. Credits are added after payment confirmation and successful order reconciliation.</li>
               <li>We reserve the right to change pricing with 30 days notice.</li>
             </ul>
           </section>
